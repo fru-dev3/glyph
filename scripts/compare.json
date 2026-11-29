@@ -1706,10 +1706,10 @@
   "short": "Ibis",
   "as_of": "2026-11-22",
   "tag": "What the world knows, kept current for your agents.",
-  "open_lede": "Glyph Ibis is a website: read it at context.fru.dev. Its code is private for now; the family's numbers are public on GitHub.",
+  "open_lede": "Glyph Ibis is a website: read it at ibis.fru.dev. Its code is private for now; the family's numbers are public on GitHub.",
   "open_link": [
-   "https://context.fru.dev",
-   "Open context.fru.dev"
+   "https://ibis.fru.dev",
+   "Open ibis.fru.dev"
   ],
   "how_lede": "Fifty sources, each kept current by its own agent, gathered in one place.",
   "how": [
@@ -1719,7 +1719,7 @@
     "img": "/ibis/today.webp",
     "w": 1600,
     "h": 1000,
-    "alt": "context.fru.dev, Today"
+    "alt": "ibis.fru.dev, Today"
    },
    {
     "title": "50+ context sources",
@@ -1727,21 +1727,21 @@
     "img": "/ibis/sources.webp",
     "w": 1600,
     "h": 1000,
-    "alt": "context.fru.dev, Sources"
+    "alt": "ibis.fru.dev, Sources"
    },
    {
     "title": "Give it to your agents",
-    "text": "Point an agent at context.fru.dev/llms.txt once, or use the MCP server.",
+    "text": "Point an agent at ibis.fru.dev/llms.txt once, or use the MCP server.",
     "img": "/ibis/today.webp",
     "w": 1600,
     "h": 1000,
-    "alt": "context.fru.dev"
+    "alt": "ibis.fru.dev"
    }
   ],
   "faq": [
    [
     "Is Glyph Ibis free?",
-    "Yes, free to read at context.fru.dev, with no account."
+    "Yes, free to read at ibis.fru.dev, with no account."
    ],
    [
     "How do my agents use it?",
