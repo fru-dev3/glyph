@@ -52,5 +52,14 @@ out = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspa
                       "knobs", "--apply", "ssh.root=on"], capture_output=True, text=True)
 check(out.returncode == 2 and "not a setting" in out.stdout, "knobs --apply refuses a setting it does not know")
 
+t = macs.summarize_temps({"PMU tdie1": 50.0, "PMU2 tdie3": 60.0, "PMU tdev1": 90.0, "NAND CH0 temp": 40.0,
+                          "gas gauge battery": 33.0, "PMU tdie9": -1.0})
+check(t["chip_max_c"] == 60.0 and t["chip_avg_c"] == 55.0 and t["ssd_c"] == 40.0 and t["battery_c"] == 33.0,
+      "chip temperatures: die sensors only, junk values dropped")
+check(macs.summarize_temps({})["chip_max_c"] is None, "chip temperatures: nothing read gives nothing, not zero")
+live = macs.temps_block()
+check(set(live) >= {"chip_max_c", "ssd_c", "sensors"}, "chip temperatures read on this Mac (%s sensors)" % live.get("sensors"))
+
 print("macs: %s" % ("ok" if not fails else "%d FAILED" % fails))
 sys.exit(1 if fails else 0)
+

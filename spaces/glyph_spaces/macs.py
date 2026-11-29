@@ -98,8 +98,74 @@ def power_block():
         "awake_holders": assertions(run(["pmset", "-g", "assertions"], timeout=3)),
         "restarts": restarts(run(["last", "reboot", "shutdown"], timeout=5)),
         "rig_awake": awake_state(),
+        "temps": temps_block(),
     }
     return out
+
+
+# --- chip temperatures ----------------------------------------------------------
+# Read from the SoC's own sensors through IOKit's HID event system, which needs no admin rights
+# (powermetrics does). Run in a child process so a change in this private interface can never take
+# the whole reading down with it.
+TEMP_PROBE = r'''
+import ctypes, ctypes.util
+cf = ctypes.CDLL(ctypes.util.find_library("CoreFoundation"))
+io = ctypes.CDLL(ctypes.util.find_library("IOKit"))
+V = ctypes.c_void_p
+cf.CFStringCreateWithCString.restype = V; cf.CFStringCreateWithCString.argtypes = [V, ctypes.c_char_p, ctypes.c_uint32]
+cf.CFNumberCreate.restype = V; cf.CFNumberCreate.argtypes = [V, ctypes.c_int, V]
+cf.CFDictionaryCreate.restype = V; cf.CFDictionaryCreate.argtypes = [V, V, V, ctypes.c_long, V, V]
+cf.CFArrayGetCount.restype = ctypes.c_long; cf.CFArrayGetCount.argtypes = [V]
+cf.CFArrayGetValueAtIndex.restype = V; cf.CFArrayGetValueAtIndex.argtypes = [V, ctypes.c_long]
+cf.CFStringGetCString.argtypes = [V, ctypes.c_char_p, ctypes.c_long, ctypes.c_uint32]
+cf.CFRelease.argtypes = [V]
+io.IOHIDEventSystemClientCreate.restype = V; io.IOHIDEventSystemClientCreate.argtypes = [V]
+io.IOHIDEventSystemClientSetMatching.argtypes = [V, V]
+io.IOHIDEventSystemClientCopyServices.restype = V; io.IOHIDEventSystemClientCopyServices.argtypes = [V]
+io.IOHIDServiceClientCopyProperty.restype = V; io.IOHIDServiceClientCopyProperty.argtypes = [V, V]
+io.IOHIDServiceClientCopyEvent.restype = V; io.IOHIDServiceClientCopyEvent.argtypes = [V, ctypes.c_int64, ctypes.c_int32, ctypes.c_int64]
+io.IOHIDEventGetFloatValue.restype = ctypes.c_double; io.IOHIDEventGetFloatValue.argtypes = [V, ctypes.c_int32]
+s = lambda t: cf.CFStringCreateWithCString(None, t.encode(), 0x08000100)
+def num(n):
+    v = ctypes.c_int32(n); return cf.CFNumberCreate(None, 3, ctypes.byref(v))
+keys = (V*2)(s("PrimaryUsagePage"), s("PrimaryUsage")); vals = (V*2)(num(0xff00), num(5))
+kcb = V.in_dll(cf, "kCFTypeDictionaryKeyCallBacks"); vcb = V.in_dll(cf, "kCFTypeDictionaryValueCallBacks")
+match = cf.CFDictionaryCreate(None, keys, vals, 2, ctypes.addressof(kcb), ctypes.addressof(vcb))
+c = io.IOHIDEventSystemClientCreate(None); io.IOHIDEventSystemClientSetMatching(c, match)
+svcs = io.IOHIDEventSystemClientCopyServices(c); prod = s("Product")
+out = {}
+for i in range(cf.CFArrayGetCount(svcs) if svcs else 0):
+    sv = cf.CFArrayGetValueAtIndex(svcs, i)
+    p = io.IOHIDServiceClientCopyProperty(sv, prod); ev = io.IOHIDServiceClientCopyEvent(sv, 15, 0, 0)
+    if not p or not ev: continue
+    b = ctypes.create_string_buffer(128); cf.CFStringGetCString(p, b, 128, 0x08000100)
+    out[b.value.decode()] = io.IOHIDEventGetFloatValue(ev, 15 << 16); cf.CFRelease(ev)
+import json; print(json.dumps(out))
+'''
+
+
+def summarize_temps(readings):
+    """Sensor name -> C, to the chip's hottest and average die point, the SSD and the battery."""
+    die = [v for k, v in readings.items() if " tdie" in k and 0 < v < 150]
+    nand = [v for k, v in readings.items() if k.startswith("NAND") and 0 < v < 150]
+    batt = [v for k, v in readings.items() if "battery" in k.lower() and 0 < v < 100]
+    r = lambda v: round(v, 1) if v is not None else None
+    return {
+        "chip_max_c": r(max(die)) if die else None,
+        "chip_avg_c": r(sum(die) / len(die)) if die else None,
+        "ssd_c": r(max(nand)) if nand else None,
+        "battery_c": r(max(batt)) if batt else None,
+        "sensors": len(readings),
+    }
+
+
+def temps_block():
+    import sys
+    raw = run([sys.executable, "-I", "-c", TEMP_PROBE], timeout=5)
+    try:
+        return summarize_temps(json.loads(raw or "{}"))
+    except ValueError:
+        return summarize_temps({})
 
 
 # --- traffic and ports --------------------------------------------------------
