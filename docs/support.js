@@ -14,8 +14,8 @@
 #fru-support{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + var(--fru-support-lift,0px) + env(safe-area-inset-bottom));z-index:2147483000;
   display:inline-flex;align-items:center;gap:8px;padding:10px 18px 10px 13px;border-radius:14px;background:#008000;color:#fff!important;text-decoration:none!important;
   font:700 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.005em;
-  box-shadow:0 10px 26px rgba(0,60,0,.32),0 0 0 2px rgba(255,255,255,.95);transition:transform .2s,box-shadow .2s,background .2s}
-#fru-support:hover{transform:translateY(-2px);background:#006e00;box-shadow:0 14px 32px rgba(0,60,0,.42),0 0 0 2px #fff}
+  box-shadow:0 10px 26px rgba(0,60,0,.32);transition:transform .2s,box-shadow .2s,background .2s}
+#fru-support:hover{transform:translateY(-2px);background:#006e00;box-shadow:0 14px 32px rgba(0,60,0,.42)}
 #fru-support:focus-visible{outline:3px solid #0B1A10;outline-offset:3px}
 #fru-support svg{width:26px;height:26px;flex:none;margin-top:-2px}
 #fru-support .steam{animation:fru-steam 2.4s ease-in-out infinite}

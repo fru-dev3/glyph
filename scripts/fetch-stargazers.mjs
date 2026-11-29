@@ -20,7 +20,7 @@ const PAGES = [
   { file: "arena/index.html", repos: ["glyph-arena"], label: "Glyph Arena" },
   { file: "cast/index.html", repos: ["glyph-cast"], label: "Glyph Cast" },
   { file: "time/index.html", repos: ["glyph-time"], label: "Glyph Time" },
-  // Ibis's code is private (context.fru.dev), so its page shows the family's stargazers
+  // Ibis's code is private (ibis.fru.dev), so its page shows the family's stargazers
   { file: "ibis/index.html", repos: [], label: "Glyph Ibis" },
 ];
 const SHOW = 12, MIN = 3;
