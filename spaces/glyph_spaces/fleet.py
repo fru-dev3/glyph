@@ -257,11 +257,8 @@ def version_of(path, flag="--version"):
     except OSError:
         key = None
     kept = cache()
-    if key and key in kept:
-        got = kept[key]
-        if got is None:
-            note(name, "%s %s says no version for this build" % (name, flag))
-        return got
+    if key and kept.get(key) is not None:
+        return kept[key]
     # Not run(): a timeout and a complaint mean different things here, and only
     # one of them is worth remembering. Generous, because a miss happens once
     # per installed version, and they all run at once.
@@ -270,7 +267,9 @@ def version_of(path, flag="--version"):
         r = subprocess.run([path, flag], capture_output=True, text=True,
                            stdin=subprocess.DEVNULL, timeout=SLOW)
         out = "" if r.returncode else (r.stdout or r.stderr or "")
-        if r.returncode:
+        if r.returncode and ("No such file" in (r.stderr or "") or r.returncode in (126, 127)):
+            note(name, "%s is installed but broken: its launcher points at a file that is gone" % name)
+        elif r.returncode:
             note(name, "%s %s exits %d and says no version" % (name, flag, r.returncode))
     except subprocess.TimeoutExpired:
         late = True
@@ -285,7 +284,9 @@ def version_of(path, flag="--version"):
     # because that was about how busy the machine was, not about the binary.
     # Either way an upgrade changes the file and so the key, and it is asked
     # again.
-    if key and not late:
+    # Only an answer is remembered. A refusal is asked again next run: on 2026-11-30 opencode on the mini
+    # had answered 1.3.15 for days while a refusal remembered from one busy moment said "no version".
+    if key and not late and got is not None:
         with _LOCK:
             kept[key] = got
             _DIRTY.append(key)
@@ -414,7 +415,7 @@ def tailscale_status():
     # The ordinary budget, not the longer one: whoever is reading this report
     # has its own tailnet view, which is the one `fleet status` uses. A busy
     # machine is better off answering without this than waiting for it.
-    out = run([b, "status", "--json"])
+    out = run([b, "status", "--json"], timeout=SLOW)
     if not out:
         note("tailscale", "tailscale status --json answered nothing")
         return None
@@ -874,8 +875,7 @@ def claude_usage():
                 "percent": None, "resets_at": None,
                 "tokens_in": int(f5[1]), "tokens_out": int(f5[2]),
                 "cache": int(f5[3]), "calls": int(f5[4])}
-    note("usage", "claude usage needs --live for real percentages")
-    return out
+    return out  # counts only; percentages are glyph usage --live, which is not a failure to read
 
 
 def codex_usage():
@@ -3651,7 +3651,9 @@ CACHES = (
     ("npx", "~/.npm/_npx", "npx's installed tools", "npx"),
     ("uv", "~/.cache/uv", "uv's package cache", "uv"),
     ("pip", "~/Library/Caches/pip", "pip's download cache", "pip"),
-    ("homebrew", "~/Library/Caches/Homebrew", "Homebrew's downloads", "brew"),
+    # Only the downloads: the rest of Homebrew's cache holds its api/ index (cask_names.txt), which the
+    # apps reader needs; emptying the whole folder on 2026-11-29 left "casks: no cask index" behind.
+    ("homebrew", "~/Library/Caches/Homebrew/downloads", "Homebrew's downloads", "brew"),
     ("yarn", "~/Library/Caches/Yarn", "Yarn's package cache", "yarn"),
     ("go-build", "~/Library/Caches/go-build", "Go's build cache", "go"),
     ("node-gyp", "~/Library/Caches/node-gyp", "node-gyp's headers", "node-gyp"),
