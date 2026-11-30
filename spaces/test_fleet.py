@@ -1136,6 +1136,18 @@ def test_a_listing_that_never_answers_is_given_up_not_waited_on():
         fleet._blocked.clear()
 
 
+def test_a_refused_version_is_asked_again_and_a_broken_launcher_says_so():
+    d = tempfile.mkdtemp()
+    broken = os.path.join(d, "tool")
+    with open(broken, "w") as f:
+        f.write("#!/bin/sh\nexec %s/gone/tool \"$@\"\n" % d)
+    os.chmod(broken, 0o755)
+    fleet.ERRORS[:] = []
+    assert fleet.version_of(broken) is None
+    assert any("installed but broken" in e["why"] for e in fleet.ERRORS), fleet.ERRORS
+    assert not any(k.startswith("v %s" % os.path.realpath(broken)) for k in fleet.cache()), "a refusal must not be remembered"
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
