@@ -620,6 +620,10 @@ def cmd_move(args):
         os.makedirs(parent, exist_ok=True)
         good, why = True, ""
     if not good:
+        # macOS privacy, not a missing drive: SSH is refused (or held while a prompt waits on that Mac's screen).
+        if "/Volumes/" in dest and any(w in why for w in ("Interrupted system call", "not permitted", "timed out")):
+            why = ("that Mac's privacy settings keep SSH off its drives. On it, click Allow if it asks, or open "
+                   "System Settings > Privacy & Security > Full Disk Access and turn on sshd-keygen-wrapper")
         print(json.dumps({"error": "could not reach the archive: %s" % why}))
         return 1
     srcarg = src + ("/" if os.path.isdir(src) else "")
