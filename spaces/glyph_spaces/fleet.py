@@ -3819,7 +3819,8 @@ def cmd_status(args):
         # offline that answered a minute ago already has its `reach` line, and
         # a `last seen` beside it would be the contradiction over again.
         if not up[mid][0] and n.get("last_seen"):
-            print("offline  %-*s last seen %s ago" % (w, mid, age(n["last_seen"])))
+            seen = age(n["last_seen"])
+            print("offline  %-*s last seen %s" % (w, mid, seen if seen == "just now" else seen + " ago"))
     print("")
     print("%d machines, %d up, readings from %s"
           % (len(ids), sum(1 for m in ids if up[m][0]), tilde(rig_dir())))
