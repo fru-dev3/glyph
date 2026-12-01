@@ -86,6 +86,8 @@
 @media not ((min-width:960px) and (min-height:560px)){.tab .sgo{grid-area:s}}
 @keyframes rise{from{opacity:0;transform:translateY(4px)}}
 #capline{display:block;width:100%;text-align:center;white-space:nowrap;overflow:hidden}
+/* the demo video, beside the caption of an app that has one (Jot, 2026-11-30) */
+#capline .watch{font-weight:700;color:var(--green);text-decoration:underline;text-decoration-color:rgba(0,128,0,.35);text-underline-offset:3px}#capline .watch:hover{text-decoration-color:var(--green)}#capline .watch::before{content:"\25B6\FE0E  ";font-size:.8em}
 /* every app on the board: four layers over three tools, each row edge to edge on twelve tracks */
 .tabs{list-style:none;margin:0;padding:0 2px 6px;display:flex;gap:clamp(6px,.7vw,12px);width:100%}
 /* The other apps slide inside their own strip and fade out at its right end; Native stands beside it, never over a chip. */
@@ -281,7 +283,7 @@
     <div class="cap"><span id="capline">One harness that builds, runs and watches your agents, with your whole vault behind them.</span><a id="capgo" href="/bot">Open Glyph Bot</a></div>
     <div class="tabs" role="tablist" aria-label="Every Glyph app">
       <div class="tabscroll">
-      <button class="tab" role="tab" aria-selected="true" data-k="jot" title="Capture your ideas locally" data-long="Capture your ideas locally" data-href="/jot" data-name="Glyph Jot" data-line="Dictation that types anywhere, meetings transcribed, every word kept in your vault."><img src="/family/jot-tile.svg" alt=""><b>Jot</b><span class="st">Ideas and dictation</span><span class="rib">Popular</span></button>
+      <button class="tab" role="tab" aria-selected="true" data-k="jot" data-watch="https://youtu.be/pkF-VPgLOsg" title="Capture your ideas locally" data-long="Capture your ideas locally" data-href="/jot" data-name="Glyph Jot" data-line="Dictation that types anywhere, meetings transcribed, every word kept in your vault."><img src="/family/jot-tile.svg" alt=""><b>Jot</b><span class="st">Ideas and dictation</span><span class="rib">Popular</span></button>
       <button class="tab" role="tab" aria-selected="false" data-k="studio" title="Where your agents get to work" data-long="Where your agents get to work" data-href="/bot" data-name="Glyph Bot" data-line="One harness that builds, runs and watches your agents, with your whole vault behind them."><img src="/family/studio-tile.svg" alt=""><b>Bot</b><span class="st">Agents at work</span></button>
       <button class="tab tool" role="tab" aria-selected="false" data-k="time" title="Time tracking that tracks itself" data-long="Time tracking that tracks itself" data-href="/time" data-name="Glyph Time" data-line="A quiet count-up at the edge of your screen, every session saved to your vault."><img src="/family/time-tile.svg" alt=""><b>Time</b><span class="st">Agent time tracking</span></button>
       <button class="tab tool" role="tab" aria-selected="false" data-k="arena" title="Stop guessing which model" data-long="Stop guessing which model" data-href="/arena" data-name="Glyph Arena" data-line="Runs the same job across every model, scored on your work, and says which one won."><img src="/family/arena-tile.svg" alt=""><b>Arena</b><span class="st">AI model testing</span></button>
@@ -418,7 +420,7 @@ function sizeAlts(){altH=0;for(const k in alts){const e=putAlt(k);e.style.minHei
 function rivals(k){k=alts[k]?k:"";if(k===altNow)return;altNow=k;const nu=putAlt(k);nu.style.minHeight=altH+"px";nu.classList.add("swap");fitnote()}
 sizeAlts();addEventListener("resize",sizeAlts);document.fonts&&document.fonts.ready.then(sizeAlts);
 function show(n){i=n;const b=bs[n];rivals(b.dataset.k);bs.forEach(x=>x.setAttribute("aria-selected",x===b));sl.forEach(s=>s.classList.toggle("on",s.dataset.k===b.dataset.k));
-  b.scrollIntoView({block:"nearest",inline:"center"});ds.forEach((d,k)=>d.classList.toggle("on",k===n));capline.textContent=b.dataset.line;capgo.textContent=b.dataset.go||"Open "+b.dataset.name;capgo.href=(b.dataset.k==="native"&&window.glyphDmg)||b.dataset.href;fitcap();
+  b.scrollIntoView({block:"nearest",inline:"center"});ds.forEach((d,k)=>d.classList.toggle("on",k===n));capline.textContent=b.dataset.line;if(b.dataset.watch){const w=document.createElement("a");w.className="watch";w.href=b.dataset.watch;w.target="_blank";w.rel="noreferrer";w.dataset.track="watch_demo";w.textContent="Watch the 1-minute demo";capline.append(" ",w)}capgo.textContent=b.dataset.go||"Open "+b.dataset.name;capgo.href=(b.dataset.k==="native"&&window.glyphDmg)||b.dataset.href;fitcap();
   bs.forEach(x=>x.style.removeProperty("--dur"));
   clearTimeout(timer);if(still||held)return;
   const dur=7;b.style.setProperty("--dur",dur+"s");
