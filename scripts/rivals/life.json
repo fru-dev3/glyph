@@ -33,7 +33,7 @@
   ],
   "rivals": [
     {
-      "slug": "rocket-money",
+      "slug": "rocket-money", "seo_title": "Glyph Life vs Rocket Money | A free, private alternative", "seo_desc": "Glyph Life vs Rocket Money: Rocket Money links your banks through Plaid to find subscriptions. Glyph Life reads your own vault and needs no bank login.",
       "name": "Rocket Money",
       "domain": "rocketmoney.com",
       "logo_url": "https://www.rocketmoney.com/apple-touch-icon.png",
@@ -85,7 +85,7 @@
       "note": "Prices are pay-what-you-think-is-fair and subject to change."
     },
     {
-      "slug": "bobby",
+      "slug": "bobby", "seo_desc": "Glyph Life vs Bobby: Bobby tracks subscriptions you add by hand. Glyph Life also covers insurance, documents, expiry dates and recurring jobs.",
       "name": "Bobby",
       "domain": "bobbyapp.co",
       "logo_url": "https://bobbyapp.co/favicons/apple-touch-icon.png",
@@ -125,7 +125,7 @@
       "note": "bobbyapp.co shows only a title, so the App Store listing is the source. Last update 3.10.4 on 12/09/2025, so Bobby is still active."
     },
     {
-      "slug": "trustworthy",
+      "slug": "trustworthy", "seo_title": "Glyph Life vs Trustworthy | A free, private alternative", "seo_desc": "Glyph Life vs Trustworthy: Trustworthy stores family documents in its encrypted cloud. Glyph Life reads documents already in your vault, with no account.",
       "name": "Trustworthy",
       "domain": "trustworthy.com",
       "logo_url": "https://framerusercontent.com/images/ICbgb86g5zFA3nmK9E7mkZnOggs.svg",

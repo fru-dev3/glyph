@@ -2,8 +2,8 @@
   "wealth": {
     "name": "Glyph Wealth",
     "tagline": "Know where your money stands",
-    "title": "Glyph Wealth | Net worth, spending and holdings in files you own",
-    "description": "Glyph Wealth keeps accounts, spending, holdings and net worth as plain lines in your vault. Say a balance or bring in a statement. No bank login, and it never invents a number. Free for Mac and iPhone.",
+    "title": "Glyph Wealth | Net worth and spending in files you own",
+    "description": "Glyph Wealth keeps accounts, spending, holdings and net worth as plain lines in your vault. No bank login, and it never invents a number. Free.",
     "category": "FinanceApplication",
     "lead": "Accounts, spending, holdings and net worth.",
     "lines": [
@@ -179,8 +179,8 @@
   "omega": {
     "name": "Glyph Omega",
     "tagline": "From your mission to today's move",
-    "title": "Glyph Omega | Your mission, your goals and the next move, in files you own",
-    "description": "Glyph Omega keeps your mission, vision, values and goals as plain files in your vault, and breaks each goal down until what is left is the thing to do next. Talk through your day and review once a week. Free for Mac and iPhone.",
+    "title": "Glyph Omega | Your mission, goals and next move",
+    "description": "Glyph Omega keeps your mission, values and goals as plain files in your vault, and breaks each goal down until what is left is the next thing to do.",
     "category": "ProductivityApplication",
     "lead": "Your mission and goals, broken down.",
     "lines": [
@@ -352,8 +352,8 @@
   "crm": {
     "name": "Glyph CRM",
     "tagline": "The people and things you own",
-    "title": "Glyph CRM | Everyone and everything you deal with, as notes in files you own",
-    "description": "Glyph CRM keeps the people, places, organisations and things in your life as plain notes in your vault, linked to each other and filed by area of life, so every other Glyph app knows who you mean. Free for Mac and iPhone.",
+    "title": "Glyph CRM | Everyone you deal with, in files you own",
+    "description": "Glyph CRM keeps the people, places, organisations and things in your life as linked notes in your vault, so every Glyph app knows who you mean.",
     "category": "BusinessApplication",
     "lead": "Everyone and everything you deal with.",
     "lines": [
@@ -507,8 +507,8 @@
   "connect": {
     "name": "Glyph Connect",
     "tagline": "What your agents can actually reach",
-    "title": "Glyph Connect | Every app and tool your agents can reach, and what each may do",
-    "description": "Glyph Connect shows every app and tool your agents can reach, which ones need you, and what each may read and write. Cut one tool or switch a whole app off. Free for Mac and iPhone.",
+    "title": "Glyph Connect | Every tool your agents can reach",
+    "description": "Glyph Connect shows every app and tool your agents can reach and what each may read and write. Cut one tool or switch a whole app off. Free.",
     "category": "UtilitiesApplication",
     "lead": "Every app and tool your agents can reach.",
     "lines": [
@@ -662,8 +662,8 @@
   "well": {
     "name": "Glyph Well",
     "tagline": "Wellness, fitness and health",
-    "title": "Glyph Well | Say how you slept, ate and felt, and see what tends to come before your worse days",
-    "description": "Glyph Well is a health log you talk to. Say how you slept, ate and felt, and it shows what often came before your worse days, holds your lab results and gets a visit summary ready. It shows patterns and does not diagnose. Free for Mac and iPhone.",
+    "title": "Glyph Well | A health log you talk to",
+    "description": "Glyph Well is a health log you talk to. Say how you slept, ate and felt, and see what often came before your worse days. It does not diagnose.",
     "category": "HealthApplication",
     "lead": "Say how you slept, ate and felt.",
     "lines": [
@@ -831,8 +831,8 @@
   "life": {
     "name": "Glyph Life",
     "tagline": "The paperwork of everyday life",
-    "title": "Glyph Life | What is due, what charges, what lapses, and the jobs that keep it in order",
-    "description": "Glyph Life shows what is due this week, the subscriptions about to charge, the cover about to lapse, your filed documents and the recurring jobs that watch them. Read from your vault. Free for Mac and iPhone.",
+    "title": "Glyph Life | What is due, what charges, what lapses",
+    "description": "Glyph Life shows what is due this week, the subscriptions about to charge, the cover about to lapse and the jobs that watch them, read from your vault.",
     "category": "LifestyleApplication",
     "lead": "What is due, what charges, what lapses.",
     "lines": [

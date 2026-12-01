@@ -241,8 +241,11 @@
        "https://docs.wisprflow.ai/articles/3467817258-security-and-compliance-faq"
       ]
      ],
-     "after": "Jot does not read Flow's ZIP file itself. Unzip it, keep it in your Glyph vault folder, and save the notes you want in Jot as Markdown files in its notes folder."
-    }
+     "after": "Jot does not read Flow's ZIP file itself. Unzip it, keep it in your Glyph vault folder, and save the notes you want in Jot as Markdown files in its notes folder.",
+     "seo_desc": "Wispr Flow turns speech into text in its cloud. Glyph Jot does it on your Mac, free, with no account. What Wispr Flow costs, and where Glyph Jot is behind."
+    },
+    "seo_desc": "Glyph Jot vs Wispr Flow: Wispr Flow turns speech into text in its cloud and needs an account. Glyph Jot does it on your Mac, free, with no account.",
+    "seo_title": "Glyph Jot vs Wispr Flow | A free, private alternative"
    },
    {
     "slug": "superwhisper",
@@ -329,7 +332,8 @@
      "after": "Move that file into Jot's notes folder and it shows up as a note.",
      "behind_extra": [
       "Superwhisper lets you pick from many speech models, local or cloud. Jot uses Apple's on-device model only."
-     ]
+     ],
+     "seo_desc": "Superwhisper and Glyph Jot can both keep your speech on your Mac. Glyph Jot is free, with no paid tier, and does meetings in the same app."
     }
    },
    {
@@ -429,7 +433,9 @@
      "https://aquavoice.com/pricing",
      "https://aquavoice.com/download",
      "https://aquavoice.com/info/privacy"
-    ]
+    ],
+    "seo_desc": "Glyph Jot vs Aqua Voice: Aqua Voice runs its model in the cloud and has no offline mode. Glyph Jot runs on your Mac, offline, for free.",
+    "seo_title": "Glyph Jot vs Aqua Voice | A free, offline alternative"
    },
    {
     "slug": "granola",
@@ -522,8 +528,10 @@
        "https://docs.granola.ai/help-center/sharing/exporting-notes"
       ]
      ],
-     "after": "Jot does not read CSV files. Keep the CSV in your Glyph vault folder, and paste the notes you want in Jot into Markdown files in its notes folder."
-    }
+     "after": "Jot does not read CSV files. Keep the CSV in your Glyph vault folder, and paste the notes you want in Jot into Markdown files in its notes folder.",
+     "seo_desc": "Granola takes meeting notes with no bot, then transcribes in its cloud. Glyph Jot records with no bot too, and keeps the whole meeting on your Mac."
+    },
+    "seo_desc": "Glyph Jot vs Granola: Granola has no bot either, but sends audio to cloud services and needs an account. Glyph Jot keeps the whole meeting on your Mac."
    },
    {
     "slug": "otter",
@@ -613,8 +621,10 @@
        "https://help.otter.ai/hc/en-us/articles/360047733634"
       ]
      ],
-     "after": "Save text transcripts as Markdown (.md) files in Jot's notes folder."
-    }
+     "after": "Save text transcripts as Markdown (.md) files in Jot's notes folder.",
+     "seo_desc": "Otter transcribes your meetings in its cloud. Glyph Jot records them with no bot and keeps the audio, transcript and summary on your Mac, for free."
+    },
+    "seo_desc": "Glyph Jot vs Otter: Otter transcribes in its cloud and can send a bot into your calls. Glyph Jot records with no bot and keeps it all on your Mac."
    },
    {
     "slug": "fireflies",
@@ -697,8 +707,11 @@
        "https://guide.fireflies.ai/articles/3319752033-how-to-download-transcripts-summaries-and-meeting-recordings-from-fireflies"
       ]
      ],
-     "after": "Choose MD and save the files into Jot's notes folder."
-    }
+     "after": "Choose MD and save the files into Jot's notes folder.",
+     "seo_desc": "Fireflies records meetings through a bot or its desktop app and works in its cloud. Glyph Jot records with no bot, offline, on your Mac, for free."
+    },
+    "seo_desc": "Glyph Jot vs Fireflies: Fireflies records through a bot or system audio and works in its cloud. Glyph Jot records with no bot, offline, on your Mac.",
+    "seo_title": "Glyph Jot vs Fireflies | A free, private alternative"
    },
    {
     "slug": "fathom",
@@ -755,7 +768,8 @@
      "https://www.fathom.ai/privacy",
      "https://help.fathom.video/en/articles/449472",
      "https://help.fathom.video/en/articles/296000"
-    ]
+    ],
+    "seo_desc": "Glyph Jot vs Fathom: Fathom usually sends a bot into the call and works in its cloud. Glyph Jot records with no bot and never uploads anything."
    }
   ],
   "tag": "Talk and it types. Click Record for meetings.",
@@ -983,7 +997,8 @@
      "https://timingapp.com/help/windows/system-requirements",
      "https://timingapp.com/privacy",
      "https://timingapp.com/help/sync"
-    ]
+    ],
+    "seo_desc": "Glyph Time vs Timing: Timing tracks every app, document and website automatically, for a monthly fee. Glyph Time is a free count-up you start."
    },
    {
     "slug": "toggl-track",
@@ -1036,7 +1051,9 @@
      "https://toggl.com/legal/privacy/",
      "https://support.toggl.com/en-us/article/can-toggl-track-work-offline-4r4tcw/",
      "https://docs.toggl.com/exporting-reports-from-toggl"
-    ]
+    ],
+    "seo_desc": "Glyph Time vs Toggl Track: Toggl Track keeps your time in its cloud, behind an account. Glyph Time keeps it in plain files on your Mac, for free.",
+    "seo_title": "Glyph Time vs Toggl Track | A free, private alternative"
    },
    {
     "slug": "rize",
@@ -1088,7 +1105,8 @@
      "https://rize.io/",
      "https://www.rize.io/privacy-policy",
      "https://docs.rize.io/projects/project-reports"
-    ]
+    ],
+    "seo_desc": "Glyph Time vs Rize: Rize keeps your activity in its cloud for AI to sort. Glyph Time keeps only the project and the app in front, on your Mac."
    },
    {
     "slug": "clockify",
@@ -1139,7 +1157,9 @@
      "https://clockify.me/apps",
      "https://cake.com/privacy",
      "https://clockify.me/help/getting-started/understand-use-your-reports"
-    ]
+    ],
+    "seo_desc": "Glyph Time vs Clockify: Clockify syncs everything to its cloud and needs an account. Glyph Time needs neither, and has no seat limit.",
+    "seo_title": "Glyph Time vs Clockify | A free, account-free alternative"
    }
   ]
  },
@@ -1298,7 +1318,9 @@
      "https://screen.studio/",
      "https://screen.studio/legal/privacy-and-cookie-policy",
      "https://screen.studio/guide/activating-screen-studio"
-    ]
+    ],
+    "seo_desc": "Glyph Cast vs Screen Studio: both record on your Mac and zoom in where you click. Screen Studio is a subscription; Glyph Cast is free.",
+    "seo_title": "Glyph Cast vs Screen Studio | A free alternative"
    },
    {
     "slug": "descript",
@@ -1352,7 +1374,9 @@
      "https://www.descript.com/privacy",
      "https://help.descript.com/hc/en-us/articles/13520561812237-Save-your-work-to-the-cloud",
      "https://help.descript.com/hc/en-us/articles/10255814959245-Export-a-video-or-GIF-locally"
-    ]
+    ],
+    "seo_desc": "Glyph Cast vs Descript: Descript uploads your media to its cloud to transcribe and edit. Glyph Cast transcribes, cleans and cuts on your Mac.",
+    "seo_title": "Glyph Cast vs Descript | A free, offline alternative"
    },
    {
     "slug": "loom",
@@ -1402,7 +1426,8 @@
      "https://support.atlassian.com/loom/docs/loom-starter-free-video-and-screenshot-storage-limit-explained/",
      "https://support.atlassian.com/loom/kb/quickly-fix-common-recording-errors/",
      "https://support.atlassian.com/loom/docs/download-your-loom-video/"
-    ]
+    ],
+    "seo_desc": "Glyph Cast vs Loom: Loom records straight to its cloud and shares a link. Glyph Cast records to a file on your Mac and cleans it up before you share."
    },
    {
     "slug": "camtasia",
@@ -1458,7 +1483,8 @@
      "https://www.techsmith.com/camtasia/",
      "https://www.techsmith.com/trust-center/ai-policy/",
      "https://support.techsmith.com/hc/en-us/articles/115006136228-Guidelines-for-Working-With-4K-Content-In-Camtasia-Editor"
-    ]
+    ],
+    "seo_desc": "Glyph Cast vs Camtasia: Camtasia is a full desktop editor sold by the year. Glyph Cast does the common cleanup: the voice, the ums, the framing, the zooms."
    }
   ]
  },

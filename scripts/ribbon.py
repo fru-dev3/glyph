@@ -392,8 +392,9 @@ def home_panels():
 
 def vs_page(k, a, rv):
     url = f"https://glyph.fru.dev/{k}/vs/{rv['slug']}"
-    title = f'{a["name"]} vs {rv["name"]} | {rv["alt_title"]}'
-    desc = f'{a["name"]} and {rv["name"]} side by side, with sources: {rv["thesis"]}'
+    # seo_title / seo_desc: the short forms Google shows whole (60 and 155 characters), when set.
+    title = rv.get("seo_title") or f'{a["name"]} vs {rv["name"]} | {rv["alt_title"]}'
+    desc = rv.get("seo_desc") or f'{a["name"]} and {rv["name"]} side by side, with sources: {rv["thesis"]}'
     short = "".join(f"<li>{svg(CHECK, 'ok')}<span>{e(x)}</span></li>" for x in rv["short"])
     bare = lambda u: re.sub(r"^https?://(www\.)?", "", u)
     srcs = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noreferrer nofollow">{e(bare(u))}</a></li>' for u in rv["sources"])
@@ -449,8 +450,8 @@ def alt_page(k, a, rv):
     where it is behind, how to bring notes over, and one Install button."""
     al, x = a["alt"], rv["alt"]
     url = f"https://glyph.fru.dev/{rv['slug']}-alternative"
-    title = f'{x["h1"]} | {a["name"]}'
-    desc = f'{x["lede"]} What {rv["name"]} costs, what {a["name"]} does, where it is behind, and how to bring your notes over.'
+    title = x.get("seo_title") or f'{x["h1"]} | {a["name"]}'
+    desc = x.get("seo_desc") or f'{x["lede"]} What {rv["name"]} costs, what {a["name"]} does, where it is behind, and how to bring your notes over.'
     srcs = []
 
     def c(item):
