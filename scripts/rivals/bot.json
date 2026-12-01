@@ -37,7 +37,7 @@
   ],
   "rivals": [
     {
-      "slug": "chatgpt",
+      "slug": "chatgpt", "seo_title": "Glyph Bot vs ChatGPT | A free ChatGPT alternative for Mac", "seo_desc": "Glyph Bot vs ChatGPT: ChatGPT keeps your chats in your OpenAI account. Glyph Bot runs on the AI tools you already have and keeps chats in your vault.",
       "name": "ChatGPT",
       "domain": "chatgpt.com",
       "logo_url": "https://chatgpt.com/cdn/assets/favicon-180x180.9e0103ce69.png",
@@ -95,7 +95,7 @@
       "note": "The pricing page did not render dollar amounts when fetched; the Plus price comes from the help center. iPhone and Android apps exist (chatgpt.com/download) but are not on the cited Mac page."
     },
     {
-      "slug": "claude",
+      "slug": "claude", "seo_title": "Glyph Bot vs Claude | A free Claude desktop alternative", "seo_desc": "Glyph Bot vs Claude: the Claude app runs only Claude models. Glyph Bot can run on Claude Code, Codex, Gemini CLI or local models, all in your vault.",
       "name": "Claude",
       "domain": "claude.com",
       "logo_url": "https://claude.com/icon.png",
@@ -152,7 +152,7 @@
       "note": "Pricing page lists Pro at $17 a month billed yearly or $20 monthly, plus a new Ultra plan at $200. The download page does not mention Android."
     },
     {
-      "slug": "perplexity",
+      "slug": "perplexity", "seo_title": "Glyph Bot vs Perplexity | A free Perplexity alternative", "seo_desc": "Glyph Bot vs Perplexity: both cite sources. Perplexity searches the web; Glyph Bot cites your own vault files, and the chats stay with you.",
       "name": "Perplexity",
       "domain": "perplexity.ai",
       "logo_url": "https://www.perplexity.ai/apple-touch-icon.png",
@@ -212,7 +212,7 @@
       "note": "perplexity.ai/pro and /pricing showed no prices when fetched; yearly prices are from the enterprise pricing page. Max is $200 billed monthly (source 2). A free Standard plan exists."
     },
     {
-      "slug": "gemini",
+      "slug": "gemini", "seo_title": "Glyph Bot vs Google Gemini | A free Gemini alternative", "seo_desc": "Glyph Bot vs Google Gemini: the Gemini app keeps history on Google's servers. Glyph Bot can run on Gemini CLI and keeps chats in your own vault.",
       "name": "Google Gemini",
       "domain": "gemini.google",
       "logo_url": "https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png",

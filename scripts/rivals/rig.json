@@ -33,7 +33,7 @@
   ],
   "rivals": [
     {
-      "slug": "conductor",
+      "slug": "conductor", "seo_title": "Glyph Rig vs Conductor | A free Conductor alternative", "seo_desc": "Glyph Rig vs Conductor: Conductor is a Mac app for parallel coding agents. Glyph Rig is a command-line tool that names and launches agents across Macs.",
       "name": "Conductor",
       "domain": "conductor.build",
       "logo_url": "https://www.conductor.build/apple-icon.png",
@@ -84,7 +84,7 @@
       "note": "Conductor announced it is joining Meta (changelog 0.93.0, 2026-11-04). The app keeps working; Conductor Cloud is shutting down and a new interface is due early 2027. conductor.build/pricing now redirects to the home page, so no price is published."
     },
     {
-      "slug": "warp",
+      "slug": "warp", "seo_title": "Glyph Rig vs Warp | A free Warp alternative for agents", "seo_desc": "Glyph Rig vs Warp: Warp is a terminal app with its own agent and paid cloud agents. Glyph Rig works in the terminal you already use and tracks your agents.",
       "name": "Warp",
       "domain": "warp.dev",
       "logo_url": "https://www.warp.dev/favicon-196x196.png",
@@ -137,7 +137,7 @@
       "note": "Pricing page shows a second, lower price per plan ($18, $180), likely yearly billing. Warp's privacy page says the client source is public at warpdotdev/warp under AGPL v3; server parts are not stated."
     },
     {
-      "slug": "claude-squad",
+      "slug": "claude-squad", "seo_title": "Glyph Rig vs Claude Squad | Works across your Macs", "seo_desc": "Glyph Rig vs Claude Squad: both run agents in terminal panes. Glyph Rig adds names, sessions on your other Macs over SSH, and a usage and quota view.",
       "name": "Claude Squad",
       "domain": "github.com",
       "logo_url": "https://avatars.githubusercontent.com/u/203358679?v=4",

@@ -33,7 +33,7 @@
   ],
   "rivals": [
     {
-      "slug": "monarch-money",
+      "slug": "monarch-money", "seo_title": "Glyph Wealth vs Monarch Money | A free, private alternative", "seo_desc": "Glyph Wealth vs Monarch Money: Monarch is paid and links your banks through aggregators. Glyph Wealth is free, with no bank login, in your own vault.",
       "name": "Monarch Money",
       "domain": "monarch.com",
       "logo_url": "https://www.monarch.com/apple-touch-icon.png",
@@ -82,7 +82,7 @@
       "note": "monarchmoney.com now redirects to monarch.com. The pricing page mentions a first free week without terms."
     },
     {
-      "slug": "copilot-money",
+      "slug": "copilot-money", "seo_title": "Glyph Wealth vs Copilot Money | A free, private alternative", "seo_desc": "Glyph Wealth vs Copilot Money: Copilot is paid and links banks through Plaid and Finicity. Glyph Wealth is free, links no bank, and keeps it in your vault.",
       "name": "Copilot Money",
       "domain": "copilot.money",
       "logo_url": "https://www.copilot.money/apple-touch-icon.png",
@@ -133,7 +133,7 @@
       "note": "No Android app is listed. Privacy policy last updated May 6, 2026."
     },
     {
-      "slug": "ynab",
+      "slug": "ynab", "seo_desc": "Glyph Wealth vs YNAB: YNAB is a paid budgeting method and app. Glyph Wealth is free and tracks accounts, holdings and net worth in your own vault.",
       "name": "YNAB",
       "domain": "ynab.com",
       "logo_url": "https://cdn.prod.website-files.com/640f69143ec11b21d42015c6/6732b255e4999d561f33e7bb_Frame%202%20(1).png",
@@ -183,7 +183,7 @@
       ]
     },
     {
-      "slug": "empower",
+      "slug": "empower", "seo_title": "Glyph Wealth vs Empower | A free, private alternative", "seo_desc": "Glyph Wealth vs Empower: both are free, but Empower links your accounts and offers paid advice. Glyph Wealth links no bank and keeps numbers in your vault.",
       "name": "Empower Personal Dashboard",
       "domain": "empower.com",
       "logo_url": "https://www.empower.com/themes/custom/empulsify/favicon.png",

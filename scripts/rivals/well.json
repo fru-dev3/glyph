@@ -13,7 +13,7 @@
   ],
   "rivals": [
     {
-      "slug": "bearable",
+      "slug": "bearable", "seo_title": "Glyph Well vs Bearable | A free, private alternative", "seo_desc": "Glyph Well vs Bearable: Bearable is a phone app that backs your data up to its servers. Glyph Well keeps what you say about your day in your own vault.",
       "name": "Bearable",
       "domain": "bearable.app",
       "logo_url": "https://bearable.app/images/favicon-32x32.png",
@@ -44,7 +44,7 @@
       "note": "The homepage says Garmin, Oura and Samsung Health sync is planned, not available today."
     },
     {
-      "slug": "welltory",
+      "slug": "welltory", "seo_title": "Glyph Well vs Welltory | A free, private alternative", "seo_desc": "Glyph Well vs Welltory: Welltory turns heart rate variability into scores on its US servers. Glyph Well keeps what you say about your day in your vault.",
       "name": "Welltory",
       "domain": "welltory.com",
       "logo_url": "https://welltory.com/welltory-site/static/favicons/apple-touch-icon.png",
@@ -76,7 +76,7 @@
       "note": "The plans page mentions a monthly plan but does not list its price."
     },
     {
-      "slug": "guava-health",
+      "slug": "guava-health", "seo_title": "Glyph Well vs Guava Health | A free, private alternative", "seo_desc": "Glyph Well vs Guava Health: Guava is a cloud health record. Glyph Well keeps your log and lab results in your vault and makes the visit summary on device.",
       "name": "Guava Health",
       "domain": "guavahealth.com",
       "logo_url": "https://guavahealth.com/apple-touch-icon.png",
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "slug": "exist",
+      "slug": "exist", "seo_desc": "Glyph Well vs Exist: Exist pulls Apple Health, Garmin and Oura data into its servers. Glyph Well reads Garmin and Apple Health in your own vault.",
       "name": "Exist",
       "domain": "exist.io",
       "logo_url": "https://exist.io/static/img/icons/152.png",

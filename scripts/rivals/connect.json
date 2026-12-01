@@ -33,7 +33,7 @@
   ],
   "rivals": [
     {
-      "slug": "composio",
+      "slug": "composio", "seo_title": "Glyph Connect vs Composio | A free, local alternative", "seo_desc": "Glyph Connect vs Composio: Composio is a hosted service that connects agents to apps. Glyph Connect shows the tools your agents can already reach.",
       "name": "Composio",
       "domain": "composio.dev",
       "logo_url": "https://composio.dev/apple-touch-icon.png",
@@ -85,7 +85,7 @@
       "group": "MCP hubs"
     },
     {
-      "slug": "zapier-mcp",
+      "slug": "zapier-mcp", "seo_title": "Glyph Connect vs Zapier MCP | A free, local alternative", "seo_desc": "Glyph Connect vs Zapier MCP: Zapier MCP runs actions against your task quota. Glyph Connect runs none; it shows every tool your agents reach.",
       "name": "Zapier MCP",
       "domain": "zapier.com",
       "logo_url": "https://zapier.com/favicon.ico",
@@ -133,7 +133,7 @@
       "group": "MCP hubs"
     },
     {
-      "slug": "docker-mcp-toolkit",
+      "slug": "docker-mcp-toolkit", "seo_title": "Glyph Connect vs Docker MCP Toolkit | No Docker needed", "seo_desc": "Glyph Connect vs Docker MCP Toolkit: Docker runs MCP servers in containers. Glyph Connect runs none and shows what each tool your agents reach may do.",
       "name": "Docker MCP Toolkit",
       "domain": "docker.com",
       "logo_url": "https://www.docker.com/app/uploads/brand/icon/docker-favicon-180x180.png",

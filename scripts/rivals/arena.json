@@ -33,7 +33,7 @@
   ],
   "rivals": [
     {
-      "slug": "lmarena",
+      "slug": "lmarena", "seo_title": "Glyph Arena vs LMArena | A free alternative for your tasks", "seo_desc": "Glyph Arena vs LMArena: LMArena ranks models from public votes. Glyph Arena tests the models you can reach on your own tests, head to head.",
       "name": "LMArena",
       "domain": "arena.ai",
       "logo_url": "https://arena.ai/apple-touch-icon.png",
@@ -78,7 +78,7 @@
       "note": "LMArena is now called Arena and lmarena.ai redirects to arena.ai. Its FAQ says conversations may go into de-identified public research datasets and private evaluations with model providers."
     },
     {
-      "slug": "artificial-analysis",
+      "slug": "artificial-analysis", "seo_title": "Glyph Arena vs Artificial Analysis | A free alternative", "seo_desc": "Glyph Arena vs Artificial Analysis: Artificial Analysis publishes its own benchmarks. Glyph Arena runs your own tests on the models you have, head to head.",
       "name": "Artificial Analysis",
       "domain": "artificialanalysis.ai",
       "logo_url": "https://artificialanalysis.ai/favicon.ico",
@@ -126,7 +126,7 @@
       "note": "The site has no apple-touch-icon; the logo is its 32x32 favicon.ico. A full brand kit is at artificialanalysiscdn.com/brand-kit/aa_brand_kit.zip."
     },
     {
-      "slug": "openrouter-rankings",
+      "slug": "openrouter-rankings", "seo_title": "Glyph Arena vs OpenRouter rankings | A free alternative", "seo_desc": "Glyph Arena vs OpenRouter rankings: OpenRouter ranks models by token use, which shows popularity. Glyph Arena judges answers on your own tests.",
       "name": "OpenRouter rankings",
       "domain": "openrouter.ai",
       "logo_url": "https://openrouter.ai/apple-touch-icon.png",

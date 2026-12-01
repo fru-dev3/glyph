@@ -33,7 +33,7 @@
   ],
   "rivals": [
     {
-      "slug": "dex",
+      "slug": "dex", "seo_desc": "Glyph CRM vs Dex: Dex is a paid cloud CRM that syncs contacts from LinkedIn, email and calendar. Glyph CRM keeps each person as a plain note in your vault.",
       "name": "Dex",
       "domain": "getdex.com",
       "logo_url": "https://getdex.com/favicon.png",
@@ -81,7 +81,7 @@
       "group": "personal CRMs"
     },
     {
-      "slug": "mesh",
+      "slug": "mesh", "seo_desc": "Glyph CRM vs Mesh: Mesh, formerly Clay, gathers people from your email, calendar and social accounts. Glyph CRM adds no one without your yes.",
       "name": "Mesh",
       "domain": "me.sh",
       "logo_url": "https://me.sh/apple-touch-icon.png",
@@ -126,7 +126,7 @@
       "group": "personal CRMs"
     },
     {
-      "slug": "folk",
+      "slug": "folk", "seo_desc": "Glyph CRM vs Folk: Folk is a paid cloud CRM for teams. Glyph CRM is a free personal CRM that keeps each page as a plain note in your own vault.",
       "name": "Folk",
       "domain": "folk.app",
       "logo_url": "https://cdn.prod.website-files.com/626be00c396339c5a816353b/6a16a47cc6dbf48bc20b20d7_logo.png",
@@ -172,7 +172,7 @@
       "group": "personal CRMs"
     },
     {
-      "slug": "monica",
+      "slug": "monica", "seo_title": "Glyph CRM vs Monica | A free alternative with native apps", "seo_desc": "Glyph CRM vs Monica: Monica is a personal CRM that runs in a browser. Glyph CRM is a native Mac and iPhone app that keeps people as notes in your vault.",
       "name": "Monica",
       "domain": "monicahq.com",
       "logo_url": "https://www.monicahq.com/favicon.svg",

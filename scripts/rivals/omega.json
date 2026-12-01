@@ -12,7 +12,7 @@
   ],
   "rivals": [
     {
-      "slug": "sunsama",
+      "slug": "sunsama", "seo_desc": "Glyph Omega vs Sunsama: Sunsama is a paid planner for tasks from your work tools. Glyph Omega starts from your mission, values and goals, in your vault.",
       "name": "Sunsama",
       "domain": "sunsama.com",
       "logo_url": "https://pub-f7ae218077e542729e28e6f8f45a9a40.r2.dev/images/62d20083a317715004301f12_logo-icon-256.png",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "slug": "todoist",
+      "slug": "todoist", "seo_desc": "Glyph Omega vs Todoist: Todoist is a cloud task manager with task-count goals. Glyph Omega ties each next action to a goal, a value and an area of life.",
       "name": "Todoist",
       "domain": "todoist.com",
       "logo_url": "https://www.todoist.com/static/apple-touch-icon.png",
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "slug": "notion",
+      "slug": "notion", "seo_desc": "Glyph Omega vs Notion: in Notion, goals and weekly reviews come from templates you build. Glyph Omega has mission, values, goals and the review built in.",
       "name": "Notion",
       "domain": "notion.com",
       "logo_url": "https://www.notion.com/front-static/logo-ios.png",
@@ -106,7 +106,7 @@
       "note": "Notion is retiring PDF export for a whole workspace; single pages still export as PDF."
     },
     {
-      "slug": "things-3",
+      "slug": "things-3", "seo_title": "Glyph Omega vs Things 3 | A free, private alternative", "seo_desc": "Glyph Omega vs Things 3: Things 3 is a task manager for Apple devices. Glyph Omega adds mission, values, goals and a weekly review, as files in your vault.",
       "name": "Things 3",
       "domain": "culturedcode.com",
       "logo_url": "https://culturedcode.com/apple-touch-icon.png",

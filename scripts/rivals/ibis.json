@@ -29,7 +29,7 @@
   ],
   "rivals": [
     {
-      "slug": "feedly",
+      "slug": "feedly", "seo_title": "Glyph Ibis vs Feedly | A free Feedly alternative", "seo_desc": "Glyph Ibis vs Feedly: Feedly reads the feeds you pick, with AI feeds on paid plans. Glyph Ibis is 50+ ready-made context sources on AI, free to read.",
       "name": "Feedly",
       "domain": "feedly.com",
       "logo_url": "https://feedly.com/apple-touch-icon.png",
@@ -74,7 +74,7 @@
       "group": "news and search"
     },
     {
-      "slug": "perplexity",
+      "slug": "perplexity", "seo_title": "Glyph Ibis vs Perplexity | A free Perplexity alternative", "seo_desc": "Glyph Ibis vs Perplexity: Perplexity answers questions from the web. Glyph Ibis keeps standing datasets on AI, data and tech, linked to public sources.",
       "name": "Perplexity",
       "domain": "perplexity.ai",
       "logo_url": "https://www.perplexity.ai/apple-touch-icon.png",
@@ -123,7 +123,7 @@
       "group": "news and search"
     },
     {
-      "slug": "exa",
+      "slug": "exa", "seo_title": "Glyph Ibis vs Exa | A free Exa alternative", "seo_desc": "Glyph Ibis vs Exa: Exa is a paid web search API for AI apps. Glyph Ibis gives agents datasets on AI, data and tech through llms.txt, MCP and OpenAPI.",
       "name": "Exa",
       "domain": "exa.ai",
       "logo_url": "https://exa.ai/images/favicon-32x32.png",
