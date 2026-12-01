@@ -41,6 +41,13 @@ html,body{overflow-x:clip}
 .sup{margin:22px 4px 0;color:var(--dim);font-size:14px}
 .sup a{color:var(--green);font-weight:700;text-decoration:none}
 .sup a:hover{text-decoration:underline}
+.news{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 28px;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.7)}
+.news label{flex:1 1 100%;font-weight:700;font-size:15px}
+.news label small{display:block;color:var(--dim);font-weight:500;font-size:13px;margin-top:2px}
+.news input{flex:1 1 220px;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--line);font:500 15px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#0B1A10}
+.news button{padding:11px 16px;border-radius:12px;border:0;background:var(--green);color:#fff;font:800 15px/1 "Bricolage Grotesque",sans-serif;cursor:pointer}
+.news .msg{flex:1 1 100%;margin:0;font-size:14px;color:var(--green);font-weight:600}
+.news .msg:empty{display:none}
 @media (max-width:560px){.steps{grid-template-columns:1fr;gap:8px}.steps li{display:grid;grid-template-columns:30px 1fr;padding:12px 14px}.steps li::before{grid-row:span 2;margin:2px 0 0}.steps small{grid-column:2}}
 </style>
 </head>
@@ -54,6 +61,12 @@ html,body{overflow-x:clip}
     <li>Drag it to Applications<small>then open it from there</small></li>
     <li id="pick">Pick your apps<small>Native installs each one</small></li>
   </ol>
+  <form class="news" id="news">
+    <label for="news-e">Hear when a new Glyph app ships<small>One short email when something new is out, nothing else.</small></label>
+    <input id="news-e" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+    <button type="submit" data-track="newsletter_signup">Keep me posted</button>
+    <p class="msg" id="news-m" role="status"></p>
+  </form>
   <section class="offer" aria-labelledby="offer-h">
     <h2 id="offer-h">Want it wired into your agents?</h2>
     <p>One hour, live on your Mac, with Fru, the builder of Glyph. You leave with everything set up for how you work.</p>
@@ -74,6 +87,18 @@ if (a) {
   document.getElementById("pick").firstChild.textContent = "Pick " + a[0].replace("Glyph ", "");
 }
 document.querySelectorAll("[data-track]").forEach((el) => (el.dataset.app = a ? k : "native")); // site.js sends the event with this app
+// The sign-up goes to fru.dev's own subscriber list (POST /api/subscribe). Sent as text/plain so the browser makes no
+// preflight request; fru.dev accepts posts from glyph.fru.dev and lets this page read the answer.
+document.getElementById("news").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const m = document.getElementById("news-m"), email = document.getElementById("news-e").value;
+  try {
+    const r = await fetch("https://fru.dev/api/subscribe", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ email, source: "glyph-" + (a ? k : "native") }) });
+    const j = await r.json().catch(() => ({}));
+    m.textContent = r.ok ? "You're on the list. Thank you." : (j.error || "That did not go through. Try again?");
+    if (r.ok) e.target.querySelector("button").disabled = true;
+  } catch { m.textContent = "That did not go through. Try again?"; }
+});
 </script>
 </body>
 </html>
