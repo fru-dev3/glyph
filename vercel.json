@@ -36,6 +36,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "omega.fru.dev"
+        }
+      ],
+      "destination": "https://glyph.fru.dev/omega",
+      "permanent": true
+    },
+    {
       "source": "/studio",
       "destination": "/bot",
       "statusCode": 301
