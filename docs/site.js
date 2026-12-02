@@ -158,7 +158,9 @@ const allAssets = (repo, n = 1) => releasePage(repo, n).then((pg) => (pg.full ? 
 const UNTRACKED = 10000;
 $$("[data-downloads]").forEach((el) => {
   const floor = +el.dataset.floor || 0, out = $(".n", el), re = new RegExp(el.dataset.match || "\\.dmg$");
-  const before = el.dataset.match === "." ? UNTRACKED : 0;
+  // data-offset (baked by scripts/bake-downloads.py): the downloads a visitor cannot read live, from
+  // private repos and from rolling-release assets GitHub reset to 0 when they were replaced.
+  const before = (el.dataset.match === "." ? UNTRACKED : 0) + (+el.dataset.offset || 0);
   const show = (n) => { n = Math.max(n || 0, floor) + before; if (n > 0) { out.textContent = n.toLocaleString("en-US"); out.dataset.count = n; el.title = n.toLocaleString("en-US") + " " + (el.dataset.label || "downloads"); el.setAttribute("aria-label", el.title); el.hidden = false; } };
   show(0);
   Promise.all(el.dataset.downloads.split(",").map((repo) => allAssets(repo.trim()).catch(() => [])))
