@@ -240,9 +240,8 @@ def close(k):
 
 # FAQ (Fru, 2026-11-26: "look at all this space... no alignment... is this the best FAQ"): two columns. Left, the title and
 # a way to get help; right, numbered questions as cards, the first open and one open at a time (details name="faq").
-EXTRA_FAQ = [["Can you set it up for me?", "Yes. One hour, live on your Mac, with the builder of Glyph: the apps, Jot dictation and meetings, and your AI agents on your own files. $149, and you pick the time right after paying."],
-             ["How can I support Glyph?", "Every app stays free. If Glyph saves you a subscription, you can support it monthly or once at glyph.fru.dev/support. Nothing is locked."]]
-SETUP_URL = "https://buy.stripe.com/8x2aEWgAR8oHaue40k4Ja02"
+# The $149 setup offer lives only on /support (Fru, 2026-12-02: "remove this from glyph.fru.dev, it's only in the support page").
+EXTRA_FAQ = [["How can I support Glyph?", "Every app stays free. If Glyph saves you a subscription, you can support it monthly or once at glyph.fru.dev/support. Nothing is locked."]]
 
 
 def faq_panel(k, items, name, ask):
@@ -251,8 +250,6 @@ def faq_panel(k, items, name, ask):
     return f'''<section class="panel" id="faq" hidden aria-labelledby="faq-h">{close(k)}<div class="pin wide">
   <div class="qa"><div class="qa-l">
     <h2 id="faq-h">Questions</h2><p class="pl">Straight answers about {e(name)}. Anything else, <a href="{ask}">ask on GitHub</a>.</p>
-    <div class="qa-help"><b>Rather talk it through?</b><span>One hour on your Mac with the builder. Everything set up for how you work.</span>
-      <a class="btn" href="{SETUP_URL}" data-track="setup_click">Book a session, $149</a></div>
     <p class="qa-more"><a href="{INSTALL}" data-dmg="fru-dev3/glyph-studio@native" data-track="file_download">{svg("M12 3v12m0 0l-5-5m5 5l5-5M5 21h14")}Install Glyph Native</a><a href="/support" data-track="support_click">{svg("M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z")}Support Glyph</a></p>
   </div><div class="qa-r">{qs}</div></div>
 </div></section>'''

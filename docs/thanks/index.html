@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/site.css">
 <style>
 /* The page an Install click lands on (decision d-mwww6afh-e4j3fl, 2026-11-26): the download is already running;
-   this says what to do next, then offers the setup session, then a quiet way to support Glyph. Nothing is required. */
+   this says what to do next, then a quiet way to support Glyph. Nothing is required. */
 html,body{overflow-x:clip}
 .ty{display:block;height:auto;min-height:100dvh;max-width:640px;margin:0 auto;padding:clamp(40px,9vh,96px) 16px 120px;text-align:left}
 .ty .mark{display:flex;align-items:center;gap:14px;margin:0 0 22px}
@@ -29,15 +29,6 @@ html,body{overflow-x:clip}
 .steps li{counter-increment:s;padding:14px 14px 16px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.3}
 .steps li::before{content:"0" counter(s);display:block;margin:0 0 8px;font:800 13px/1 "Bricolage Grotesque",sans-serif;color:var(--green)}
 .steps small{display:block;margin-top:4px;color:var(--dim);font-weight:500;font-size:13px}
-.offer{position:relative;padding:24px;border-radius:26px;color:#fff;background:linear-gradient(160deg,#0B3D12,#0B1A10);box-shadow:0 26px 50px rgba(11,26,16,.26)}
-.offer h2{margin:0 0 6px;font:800 clamp(22px,3vw,28px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
-.offer p{margin:0 0 16px;color:rgba(255,255,255,.78);font-size:15px;line-height:1.45}
-.offer ul{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:0;list-style:none}
-.offer li{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:13px;font-weight:600}
-.offer .go{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;background:#fff;color:#0B3D12;font:800 16px/1 "Bricolage Grotesque",sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.offer .go:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.25)}
-.offer .go b{color:var(--green)}
-.offer .fine{display:block;margin-top:10px;font-size:12px;color:rgba(255,255,255,.55)}
 .sup{margin:22px 4px 0;color:var(--dim);font-size:14px}
 .sup a{color:var(--green);font-weight:700;text-decoration:none}
 .sup a:hover{text-decoration:underline}
@@ -67,13 +58,6 @@ html,body{overflow-x:clip}
     <button type="submit" data-track="newsletter_signup">Keep me posted</button>
     <p class="msg" id="news-m" role="status"></p>
   </form>
-  <section class="offer" aria-labelledby="offer-h">
-    <h2 id="offer-h">Want it wired into your agents?</h2>
-    <p>One hour, live on your Mac, with Fru, the builder of Glyph. You leave with everything set up for how you work.</p>
-    <ul><li>Glyph and your apps</li><li>Jot dictation and meetings</li><li>Claude Code or Codex on your own files</li><li>A written summary after</li></ul>
-    <a class="go" href="https://buy.stripe.com/8x2aEWgAR8oHaue40k4Ja02" data-track="setup_click">Book a session, <b>$149</b></a>
-    <span class="fine">Launch price for the first 10 sessions, then $249. Glyph itself stays free.</span>
-  </section>
   <p class="sup">Glyph is free and built by one person. If it saves you a subscription, <a href="/support" data-track="support_click">you can support it</a>.</p>
 </main>
 <script src="/site.js"></script>

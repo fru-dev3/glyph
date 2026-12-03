@@ -22,6 +22,8 @@ const PAGES = [
   { file: "time/index.html", repos: ["glyph-time"], label: "Glyph Time" },
   // Ibis's code is private (ibis.fru.dev), so its page shows the family's stargazers
   { file: "ibis/index.html", repos: [], label: "Glyph Ibis" },
+  // The support page shows the family's stargazers atop the choice (Fru, 2026-12-02)
+  { file: "support/index.html", repos: FAMILY, label: "Glyph" },
 ];
 const SHOW = 12, MIN = 3;
 const DOCS = new URL("../docs/", import.meta.url);
