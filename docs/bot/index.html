@@ -29,6 +29,181 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<style id="bot-more">
+/* /bot: the agents' faces (FacePalette in the app), the jobs, one capability per section, the phone, the sticker */
+.h-green{--t:#2F9F3D;--b:#008000;--d:#0A5F0A}.h-coral{--t:#E35F74;--b:#CC4744;--d:#A13418}.h-pink{--t:#D065B5;--b:#C1488A;--d:#9E305C}
+.h-persimmon{--t:#E3634A;--b:#C74F00;--d:#A2350F}.h-magenta{--t:#BB6DD2;--b:#B14EAA;--d:#923479}.h-violet{--t:#977AEC;--b:#935ACA;--d:#7D3D97}
+.h-indigo{--t:#6B86F3;--b:#6E66D8;--d:#6246A7}.h-azure{--t:#0096DB;--b:#0077CE;--d:#0054A7}.h-teal{--t:#009B7E;--b:#00837E;--d:#00616C}
+.face{--s:48px;position:relative;flex:none;display:inline-block;width:var(--s);height:var(--s);border-radius:30%;
+  background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.04) 45%,rgba(0,0,0,.06) 72%,rgba(0,0,0,.26)),linear-gradient(var(--t),var(--b),var(--d));
+  box-shadow:0 calc(var(--s)*.07) calc(var(--s)*.2) color-mix(in srgb,var(--b) 38%,transparent)}
+.face.ben{outline:max(1.5px,calc(var(--s)*.035)) solid color-mix(in srgb,var(--t) 85%,transparent);outline-offset:max(2.5px,calc(var(--s)*.085))}
+.face svg{display:block;width:100%;height:100%;fill:#fff;stroke:#fff}
+.face svg rect{stroke:none}
+.face svg path{fill:none;stroke-width:7;stroke-linecap:round}
+.face .ey{transform-origin:50% 41px;animation:wink var(--bl,5s) var(--dl,0s) infinite}
+.face.bob{animation:bob2 var(--bo,6s) ease-in-out var(--dl,0s) infinite}
+@keyframes bob2{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-5px) rotate(-1.5deg)}70%{transform:translateY(-2px) rotate(1.5deg)}}
+@keyframes wink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.1)}}
+.crew{display:flex;align-items:flex-end;justify-content:center;position:relative;z-index:2}
+.crew .face{margin:0 -5px}
+.crew .face:nth-child(1),.crew .face:nth-child(9){z-index:1}.crew .face:nth-child(2),.crew .face:nth-child(8){z-index:2}
+.crew .face:nth-child(3),.crew .face:nth-child(7){z-index:3}.crew .face:nth-child(4),.crew .face:nth-child(6){z-index:4}.crew .face:nth-child(5){z-index:5;margin:0 8px}
+.crew.hero{margin-bottom:calc(-1 * clamp(10px,1.6vh,16px))}
+@media (min-width:960px) and (min-height:560px){.crew.hero{transform:scale(clamp(.62,calc(100vh / 1100px),1));transform-origin:50% 100%;margin-top:-14px}}
+/* phones: the crew heads the page */
+@media not ((min-width:960px) and (min-height:560px)){
+  body:not([data-page=home]) .right>.crew.hero{display:flex;order:0;margin:0 0 -4px}
+}
+@media not ((min-width:960px) and (min-height:560px)){.crew.hero{transform:scale(.72);transform-origin:50% 100%;margin-top:-18px!important}}
+@media (max-width:400px){.crew.hero{transform:scale(.6);margin-top:-26px!important;margin-bottom:-8px!important}}
+/* phones: the hero stays one screen above the pinned coffee button */
+@media not ((min-width:960px) and (min-height:560px)){body[data-page=bot] main{gap:clamp(10px,1.6vh,18px)}body[data-page=bot] .proof{order:2}body[data-page=bot] main .badges{display:none}}
+.sticker .req{display:block;margin-top:16px;font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
+
+.bp{position:relative;overflow-x:clip;padding:clamp(48px,6vw,80px) 16px calc(120px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:clamp(72px,11vw,150px)}
+.bsec{width:min(100%,1240px)}
+.bsec h2{margin:0;font:800 clamp(36px,5.2vw,72px)/1.02 "Bricolage Grotesque",-apple-system,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.bsec .lede{margin:16px 0 0;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:var(--soft);max-width:34em;text-wrap:pretty}
+.jobs{text-align:center}.jobs .lede{margin-left:auto;margin-right:auto}
+.jtabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:34px auto 26px;max-width:820px}
+.jtabs button{display:inline-flex;align-items:center;gap:9px;padding:6px 16px 6px 7px;border-radius:999px;border:1px solid var(--line);background:var(--pill);color:var(--ink);font:700 16px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.jtabs button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(11,26,16,.1)}
+.jtabs button:active{transform:scale(.97)}
+.jtabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.jtabs .face{--s:30px;border-radius:30%}
+.jwrap{max-width:760px;margin:0 auto;text-align:left}
+.jp .win{min-height:470px;animation:brise .35s cubic-bezier(.16,1,.3,1)}
+@keyframes brise{from{opacity:0;transform:translateY(10px)}}
+
+/* a window of the app, drawn in HTML */
+.win{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px rgba(11,26,16,.14);overflow:hidden;font-size:16px;line-height:1.45}
+.wh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.wh b{display:block;font-size:17px}.wh small{display:block;color:var(--dim);font-size:13.5px;line-height:1.3}
+.wb{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px 18px}
+.wc{display:flex;align-items:center;gap:10px;margin:0 14px 14px;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:999px;color:#8A948D;font-size:15px}
+.wc .plus,.pc .plus{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#F2F3F1;color:var(--ink)}
+.bi{width:18px;height:18px;flex:none}
+.wc .bi{width:16px;height:16px}
+.bme{align-self:flex-end;margin:0;max-width:80%;padding:10px 17px;border-radius:22px;background:#111;color:#fff;font-weight:500}
+.bai{max-width:92%;padding:13px 17px;border-radius:20px;background:#F2F3F1}
+.bai strong{font-weight:800}
+.cn{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;margin:0 1px;border-radius:999px;background:var(--tint);color:var(--green);font-size:11.5px;font-weight:800;vertical-align:2px}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;background:#F2F3F1;color:var(--soft);font-size:14px;font-weight:600}
+.chip .bi{width:15px;height:15px}
+.pg{display:flex;align-items:center;gap:12px;margin-top:10px;padding:11px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.pg .bi{color:var(--green)}.pg b{display:block;font-size:15px}.pg small{display:block;color:var(--dim);font-size:13px}
+.ask{padding:13px 17px 15px;border-radius:20px;background:#F2F3F1}
+.ask small{color:var(--dim);font-size:13.5px}.ask p{margin:4px 0 12px}
+.brow{display:flex;flex-wrap:wrap;gap:8px}
+.mb{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 15px/1 -apple-system,BlinkMacSystemFont,sans-serif}
+.mb.g{background:var(--green);border-color:var(--green);color:#fff}
+.sv{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:18px;background:#F5F6F4}
+.sv .si{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--green);flex:none}
+.sv .st{flex:1 1 200px;min-width:0}.sv .st b{display:block;font-size:15.5px}.sv .st small{display:block;color:var(--dim);font-size:13px}
+.bars{display:grid;gap:7px;margin-top:12px}
+.bars span{display:grid;grid-template-columns:84px 1fr 58px;align-items:center;gap:10px;font-size:13.5px}
+.bars i{font-style:normal;color:var(--soft)}.bars em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.bars b{display:block;height:10px;width:var(--w);border-radius:999px;background:linear-gradient(90deg,#009B7E,#00837E)}
+
+/* one capability per section */
+.bcap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(28px,5vw,80px)}
+.bcap.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.bcap.flip .txt{order:2}
+.bcap .mock{min-width:0}
+.bcap .win{max-width:640px;margin:0 auto}
+.bsrcs{display:flex;flex-direction:column;gap:8px}
+.bsrcs .chip.on{background:var(--tint);color:var(--green)}
+.bsrcs ol{list-style:none;margin:0;padding:6px;border:1px solid var(--line);border-radius:16px}
+.bsrcs li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px}
+.bsrcs li b{display:block;font-size:15px}.bsrcs li small{display:block;color:var(--dim);font-size:13px}
+.bsrcs .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#F2F3F1;font-size:13px;font-weight:800;color:var(--soft);flex:none}
+.bsrcs li.cited .n{background:var(--green);color:#fff}
+.sv.live button{cursor:pointer}.sv.live .mb:hover{border-color:var(--green)}
+.sv.live .undo,.sv.live .now,.sv.live.saved .yes,.sv.live.saved .skip,.sv.live.saved .was,.sv.live.skipped .yes,.sv.live.skipped .skip{display:none}
+.sv.live.saved .now,.sv.live.saved .undo,.sv.live.skipped .undo{display:inline-flex}
+.sv.live.saved .now{display:block}.sv.live.saved .si{background:var(--green);color:#fff}
+.sv.live.saved{animation:hop .45s cubic-bezier(.34,1.8,.55,1)}
+.sv.live.skipped{opacity:.6}
+@keyframes hop{40%{transform:translateY(-4px)}}
+.tk{display:inline-flex;vertical-align:-3px;margin-left:4px;color:var(--green)}.tk .bi{width:14px;height:14px}.tk .bi+.bi{margin-left:-8px}
+.hint{margin:0;color:var(--dim);font-size:13.5px}
+.brief{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;border:1px solid var(--line);background:#fff}
+.brief span{flex:1;min-width:0}.brief b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}.brief small{display:block;font-size:15px;color:var(--ink)}
+.brief em{flex:none;font-style:normal;font-size:13px;font-weight:700;color:var(--soft);display:inline-flex;align-items:center;gap:6px}
+.brief em::before{content:"";width:9px;height:9px;border-radius:50%;background:#A4ABA6}
+.brief em.dot-g::before{background:var(--green)}.brief em.dot-a::before{background:#D98A00}
+.note2{margin:2px 0 0;color:var(--dim);font-size:14px}
+.shotx{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 30px 60px rgba(11,26,16,.18)}
+.sw{gap:0;padding:8px 18px 16px}
+.swh{font-size:17px;padding:10px 0}
+.sw label{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.sw label span{flex:1;min-width:0}.sw label b{display:block;font-size:15.5px}.sw label small{display:block;color:var(--dim);font-size:13.5px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw label i{flex:none;width:46px;height:28px;border-radius:999px;background:#D5DAD6;position:relative;transition:background .2s}
+.sw label i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s cubic-bezier(.34,1.6,.55,1)}
+.sw input:checked+i{background:var(--green)}.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:2px solid var(--green);outline-offset:3px}
+.sw .hint{padding-top:12px;border-top:1px solid var(--line)}
+
+/* the iPhone (dark, as the app is) */
+.phonesec .mock{display:flex;justify-content:center}
+.bpts{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;font-weight:600;color:var(--soft);font-size:17px}
+.bpts li{display:flex;align-items:center;gap:10px}.bpts .bi{color:var(--green)}
+.phone{width:min(320px,86vw);aspect-ratio:9/19.2;padding:11px;border-radius:52px;background:#1B1D1C;box-shadow:0 0 0 2px #3A3D3B,0 40px 80px rgba(11,26,16,.3);transform:rotate(2deg)}
+.scr{height:100%;border-radius:42px;background:#000;color:#fff;display:flex;flex-direction:column;overflow:hidden;font-size:15px;line-height:1.4}
+.sb{display:flex;align-items:center;justify-content:space-between;padding:12px 26px 4px;font-weight:700;font-size:14px}
+.isl{width:92px;height:26px;border-radius:999px;background:#111;box-shadow:inset 0 0 0 1px #222}
+.bt{width:24px;height:11px;border-radius:3px;background:#fff}
+.ph{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;padding:8px 12px}
+.ph .bk{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#1C1C1E}
+.ph .ptt{display:flex;align-items:center;justify-content:center;gap:8px}
+.pb{flex:1;display:flex;flex-direction:column;gap:10px;padding:10px 14px}
+.pme{align-self:flex-end;margin:0;padding:9px 14px;border-radius:20px;background:var(--green);max-width:80%}
+.pai{display:flex;align-items:flex-end;gap:8px}.pai p{margin:0;padding:10px 14px;border-radius:18px;background:#1C1C1E}
+.appr{display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:20px;background:#1C1C1E;box-shadow:inset 0 0 0 1px rgba(0,160,0,.45);animation:nudge 3.6s ease-in-out 1.2s infinite}
+@keyframes nudge{0%,88%,100%{transform:none}92%{transform:translateY(-3px)}}
+.appr small{color:#8FD98F;font-weight:700;font-size:12.5px}
+.appr b{font-size:16px;line-height:1.3}
+.appr .det{color:#A1A1A6;font-size:13px;margin-bottom:8px}
+.appr .brow{flex-wrap:nowrap}
+.appr button{flex:1;height:38px;border:0;border-radius:999px;font:700 15px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
+.appr .yesb{background:var(--green);color:#fff}.appr .nope{background:#2C2C2E;color:#fff}
+.appr .done{display:none;align-items:center;gap:7px;color:#8FD98F;font-weight:700}
+.appr.approved{animation:none}.appr.approved .brow{display:none}.appr.approved .done{display:flex}
+.appr.later{opacity:.55;animation:none}
+.pc{display:flex;align-items:center;gap:8px;margin:0 12px 22px;padding:6px;border-radius:999px;background:#1C1C1E}
+.pc .plus{background:#2C2C2E;color:#fff}.pc .fld{flex:1;color:#8E8E93;font-size:14px}
+.pc .mic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green)}
+
+/* the closing sticker */
+.stk{display:flex;justify-content:center;padding-top:40px}
+.sticker{position:relative;width:min(100%,860px);padding:clamp(70px,9vw,96px) clamp(22px,5vw,64px) clamp(36px,5vw,56px);border-radius:44px;border:8px solid #fff;
+  background:radial-gradient(120% 90% at 20% 0%,#2F9F3D 0,#008000 55%,#0A5F0A 100%);color:#fff;text-align:center;transform:rotate(-1.6deg);
+  box-shadow:0 2px 0 rgba(11,26,16,.06),0 30px 60px rgba(0,80,0,.28)}
+.sticker .crew{position:absolute;left:0;right:0;top:0;transform:translateY(-58%)}
+.sticker h2{color:#fff;font-size:clamp(42px,7vw,92px)}
+.sticker p{margin:22px auto 0;max-width:30em;font-size:clamp(17px,1.6vw,21px);color:rgba(255,255,255,.9)}
+.sb2{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.btn.inv{background:#fff;color:var(--green);box-shadow:0 10px 22px rgba(0,40,0,.25)}
+.btn.inv:hover{background:#F0FFF0}
+.btn.ghostw{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.btn.ghostw:hover{background:rgba(255,255,255,.12)}
+.btn.ghostw svg{width:18px;height:18px}
+.stamp{position:absolute;right:clamp(-14px,-1vw,-6px);bottom:clamp(-30px,-2.4vw,-18px);display:grid;place-items:center;align-content:center;width:112px;height:112px;border-radius:50%;background:#fff;color:var(--green);
+  font-size:11.5px;font-weight:800;line-height:1.15;text-align:center;transform:rotate(12deg);box-shadow:0 10px 24px rgba(11,26,16,.2);padding:0 14px}
+.stamp b{display:block;font:800 30px/1 "Bricolage Grotesque",sans-serif}
+@media (max-width:860px){
+  .bcap,.bcap.flip{grid-template-columns:1fr;gap:28px}.bcap.flip .txt{order:0}
+  .bcap .txt{text-align:center}.bcap .lede{margin-left:auto;margin-right:auto}.bpts{justify-content:center}
+  .jp .win{min-height:0}
+}
+@media (max-width:520px){
+  .win{font-size:15px;border-radius:18px}.wb{padding:16px 12px;gap:10px}.wh{padding:12px 14px}
+  .bme,.bai{max-width:100%}.jtabs button{font-size:15px;padding:5px 13px 5px 6px}.jtabs .face{--s:26px}
+  .sticker{border-width:6px;border-radius:34px;transform:rotate(-1deg)}.stamp{position:relative;right:auto;bottom:auto;width:88px;height:88px;font-size:9.5px;margin:26px auto -6px}.stamp b{font-size:24px}
+  .sb2 .btn{width:100%;justify-content:center}
+}
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://fru.dev/#org","name":"fru.dev","legalName":"Inspired Nation, LLC","url":"https://fru.dev","logo":"https://fru.dev/icon-512.png","sameAs":["https://github.com/fru-dev3"]},
@@ -105,9 +280,38 @@
     <!-- stargazers -->
     <div class="proof"><div class="faces"><a href="https://github.com/pratofeitoo" target="_blank" rel="noreferrer" title="pratofeitoo"><img src="/stargazers/pratofeitoo.png" width="40" height="40" alt="pratofeitoo" loading="lazy"></a><a href="https://github.com/digitalhustlerx" target="_blank" rel="noreferrer" title="digitalhustlerx"><img src="/stargazers/digitalhustlerx.png" width="40" height="40" alt="digitalhustlerx" loading="lazy"></a><a href="https://github.com/Wishtrader" target="_blank" rel="noreferrer" title="Wishtrader"><img src="/stargazers/Wishtrader.png" width="40" height="40" alt="Wishtrader" loading="lazy"></a><a href="https://github.com/hamedelbhrawy" target="_blank" rel="noreferrer" title="hamedelbhrawy"><img src="/stargazers/hamedelbhrawy.png" width="40" height="40" alt="hamedelbhrawy" loading="lazy"></a><a href="https://github.com/tranngochung0885-pixel" target="_blank" rel="noreferrer" title="tranngochung0885-pixel"><img src="/stargazers/tranngochung0885-pixel.png" width="40" height="40" alt="tranngochung0885-pixel" loading="lazy"></a><a href="https://github.com/MDsniper" target="_blank" rel="noreferrer" title="MDsniper"><img src="/stargazers/MDsniper.png" width="40" height="40" alt="MDsniper" loading="lazy"></a><a href="https://github.com/DFA5" target="_blank" rel="noreferrer" title="DFA5"><img src="/stargazers/DFA5.png" width="40" height="40" alt="DFA5" loading="lazy"></a><a href="https://github.com/sina-chobak" target="_blank" rel="noreferrer" title="sina-chobak"><img src="/stargazers/sina-chobak.png" width="40" height="40" alt="sina-chobak" loading="lazy"></a><a href="https://github.com/RajaRuling" target="_blank" rel="noreferrer" title="RajaRuling"><img src="/stargazers/RajaRuling.png" width="40" height="40" alt="RajaRuling" loading="lazy"></a><a href="https://github.com/usblsb" target="_blank" rel="noreferrer" title="usblsb"><img src="/stargazers/usblsb.png" width="40" height="40" alt="usblsb" loading="lazy"></a><a href="https://github.com/joseindie" target="_blank" rel="noreferrer" title="joseindie"><img src="/stargazers/joseindie.png" width="40" height="40" alt="joseindie" loading="lazy"></a><a href="https://github.com/pat-dubois" target="_blank" rel="noreferrer" title="pat-dubois"><img src="/stargazers/pat-dubois.png" width="40" height="40" alt="pat-dubois" loading="lazy"></a><span class="more">+24</span></div><p><a href="https://github.com/fru-dev3/glyph-studio" target="_blank" rel="noreferrer"><b>36</b><span class="dv"> developers</span> starred Glyph Bot<svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6.2 4.5c2.4 0 4 1.4 5.8 3.5 1.8-2.1 3.4-3.5 5.8-3.5 3.9 0 5.8 3.9 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a></p></div>
     <!-- /stargazers -->
-    <img class="shot fill" data-ar="1.6293" src="/bot/chat-sources.webp" width="1600" height="982" alt="Glyph Bot on the Mac: the Tax agent answers a question about the Q4 estimate, lists the two sources it read and the one it cited, and asks before saving to the vault" fetchpriority="high">
+    <div class="crew hero" aria-hidden="true"><i class="face h-magenta bob" style="--s:40px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-pink bob" style="--s:50px;--bo:6.4s;--bl:6.1s;--dl:4.17s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-violet bob" style="--s:62px;--bo:7.3s;--bl:3.8s;--dl:3.34s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-azure bob" style="--s:74px;--bo:5.8s;--bl:7.2s;--dl:2.51s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-green ben bob" style="--s:100px;--bo:6.9s;--bl:5.3s;--dl:1.68s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-teal bob" style="--s:74px;--bo:5.2s;--bl:4.6s;--dl:0.85s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-coral bob" style="--s:62px;--bo:6.4s;--bl:6.1s;--dl:0.02s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-indigo bob" style="--s:50px;--bo:7.3s;--bl:3.8s;--dl:4.19s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-persimmon bob" style="--s:40px;--bo:5.8s;--bl:7.2s;--dl:3.36s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i></div>
+    <img class="shot fill" data-ar="1.6308" src="/bot/home-1200.webp" srcset="/bot/home-1200.webp 1200w, /bot/home-2000.webp 2000w" sizes="(min-width:960px) 56vw, 1px" width="2000" height="1226" alt="Glyph Bot on the Mac: Ben, the chief of staff, at the top of a rail of coloured agents, answering what needs you tonight with two asks from Estate and Tax">
   </div>
 </main>
+<!-- bot:more -->
+<div class="bp">
+<section class="bsec jobs" aria-labelledby="jobs-h"><h2 id="jobs-h">Give each agent a job</h2>
+  <p class="lede">Ben is your chief of staff. Every part of your life gets its own agent, with its own colour, its own notes and one thing it works toward.</p>
+  <div class="jtabs" role="tablist" aria-label="Agents"><button type="button" role="tab" id="jt-ben" aria-controls="jp-ben" aria-selected="true" tabindex="0"><i class="face h-green ben" style="--s:30px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><span>Ben</span></button><button type="button" role="tab" id="jt-tax" aria-controls="jp-tax" aria-selected="false" tabindex="-1"><i class="face h-azure" style="--s:30px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><span>Tax</span></button><button type="button" role="tab" id="jt-wealth" aria-controls="jp-wealth" aria-selected="false" tabindex="-1"><i class="face h-teal" style="--s:30px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><span>Wealth</span></button><button type="button" role="tab" id="jt-health" aria-controls="jp-health" aria-selected="false" tabindex="-1"><i class="face h-coral" style="--s:30px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><span>Health</span></button><button type="button" role="tab" id="jt-estate" aria-controls="jp-estate" aria-selected="false" tabindex="-1"><i class="face h-violet" style="--s:30px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><span>Estate</span></button><button type="button" role="tab" id="jt-career" aria-controls="jp-career" aria-selected="false" tabindex="-1"><i class="face h-indigo" style="--s:30px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><span>Career</span></button></div>
+  <div class="jwrap"><div class="jp" role="tabpanel" id="jp-ben" aria-labelledby="jt-ben"><div class="win"><div class="wh"><i class="face h-green ben" style="--s:44px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><div><b>Ben</b><small>Chief of staff · works toward: Make steady progress. Look after the people who matter.</small></div></div><div class="wb"><p class="bme">What needs me tonight?</p><div class="bai">Two things, and both can be done in five minutes. Estate wants a yes on the attorney call, and Tax has the Q4 estimate ready for you to check <span class="cn">1</span>. Everything else can wait for the weekend.</div><div class="ask"><small>From Estate</small><p>Book the intake call with the attorney for Thursday at 10:00? The fee is $250.</p><span class="brow"><span class="mb g">Book it</span><span class="mb">Another day</span></span></div></div><div class="wc"><span class="plus"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Message Ben</div></div></div><div class="jp" role="tabpanel" id="jp-tax" aria-labelledby="jt-tax" hidden><div class="win"><div class="wh"><i class="face h-azure" style="--s:44px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><div><b>Tax</b><small>works toward: Pay what I owe, on time, with no surprises.</small></div></div><div class="wb"><p class="bme">Do I still owe the Q4 estimate?</p><div class="bai">Yes: <strong>$2,300</strong>, due Jan 15. I drafted it from your income records <span class="cn">1</span> and checked it against last year's return <span class="cn">2</span>.<div class="pg"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8zM14 3v5h5"/></svg><span><b>Q4 estimated tax</b><small>Page in Tax · 2 sources</small></span></div></div><span class="chip"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h11a3 3 0 013 3v13H7a3 3 0 01-3-3zM4 17a3 3 0 013-3h11"/></svg>Read 3 sources, cited 2</span><div class="sv"><span class="si"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 20h14"/></svg></span><span class="st"><b>Pay the Q4 estimate of $2,300 by Jan 15</b><small>Asks to save this to the vault</small></span><span class="mb">Skip</span><span class="mb g">Save</span></div></div><div class="wc"><span class="plus"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Message Tax</div></div></div><div class="jp" role="tabpanel" id="jp-wealth" aria-labelledby="jt-wealth" hidden><div class="win"><div class="wh"><i class="face h-teal" style="--s:44px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><div><b>Wealth</b><small>works toward: Wealth is the foundation of freedom, not the goal.</small></div></div><div class="wb"><p class="bme">Where did the money go in November?</p><div class="bai">You spent <strong>$4,120</strong>, $380 less than October <span class="cn">1</span>. Eating out was the one line that grew.<div class="bars"><span><i>Home</i><b style="--w:100%"></b><em>$1,650</em></span><span><i>Food</i><b style="--w:54%"></b><em>$890</em></span><span><i>Car</i><b style="--w:25%"></b><em>$420</em></span><span><i>Eating out</i><b style="--w:22%"></b><em>$360</em></span><span><i>Other</i><b style="--w:48%"></b><em>$800</em></span></div></div><span class="chip"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h11a3 3 0 013 3v13H7a3 3 0 01-3-3zM4 17a3 3 0 013-3h11"/></svg>Read 2 sources, cited 1</span></div><div class="wc"><span class="plus"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Message Wealth</div></div></div><div class="jp" role="tabpanel" id="jp-health" aria-labelledby="jt-health" hidden><div class="win"><div class="wh"><i class="face h-coral" style="--s:44px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><div><b>Health</b><small>works toward: Stay strong enough to keep up with the kids.</small></div></div><div class="wb"><p class="bme">How did I sleep this week?</p><div class="bai">7 h 10 min a night, 25 minutes more than last week <span class="cn">1</span>. The two short nights were Tuesday and Wednesday, both after meetings that ran past 9 <span class="cn">2</span>.</div><span class="chip"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h11a3 3 0 013 3v13H7a3 3 0 01-3-3zM4 17a3 3 0 013-3h11"/></svg>Read Glyph Well and Glyph Time</span><div class="sv"><span class="si"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 20h14"/></svg></span><span class="st"><b>Lights out by 10:30 on weeknights</b><small>Asks to add this to your Health goals</small></span><span class="mb">Skip</span><span class="mb g">Save</span></div></div><div class="wc"><span class="plus"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Message Health</div></div></div><div class="jp" role="tabpanel" id="jp-estate" aria-labelledby="jt-estate" hidden><div class="win"><div class="wh"><i class="face h-violet" style="--s:44px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><div><b>Estate</b><small>works toward: Make sure my family is protected and nothing is left to chance.</small></div></div><div class="wb"><p class="bme">Is the will up to date?</p><div class="bai">Not quite. It was signed before the move and the new house is not in it <span class="cn">1</span>. I wrote down three questions for the attorney and found a free slot.</div><div class="ask"><small>From Estate</small><p>Book the intake call for Thursday at 10:00? The fee is $250.</p><span class="brow"><span class="mb g">Book it</span><span class="mb">Another day</span></span></div></div><div class="wc"><span class="plus"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Message Estate</div></div></div><div class="jp" role="tabpanel" id="jp-career" aria-labelledby="jt-career" hidden><div class="win"><div class="wh"><i class="face h-indigo" style="--s:44px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><div><b>Career</b><small>works toward: Work I am proud of, on my terms.</small></div></div><div class="wb"><p class="bme">Should I take the team lead role?</p><div class="bai">You set three dates to decide and each one passed with nothing written down <span class="cn">1</span>. Before I weigh in: what would make you sure?</div><div class="ask"><small>From Career</small><p>Decide on the team lead role by Friday?</p><span class="brow"><span class="mb g">Answer</span><span class="mb">Not now</span></span></div></div><div class="wc"><span class="plus"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Message Career</div></div></div></div>
+</section>
+<section class="bsec bcap" aria-labelledby="src-h"><div class="txt"><h2 id="src-h">It reads first, then answers</h2><p class="lede">Before each reply it reads the notes and app files that fit your question. The answer cites them, and the list shows everything it read.</p></div><div class="mock"><div class="win"><div class="wb"><p class="bme">How did I sleep this week?</p><div class="bai">7 h 10 min a night on average, up 25 minutes on last week <span class="cn">1</span>. The short nights followed the late meetings <span class="cn">4</span>.</div><div class="bsrcs"><span class="chip on"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h11a3 3 0 013 3v13H7a3 3 0 01-3-3zM4 17a3 3 0 013-3h11"/></svg>Read 4 sources, cited 2<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span><ol><li class=cited><span class="n">1</span><span><b>Health state</b><small>Your notes on Health</small></span></li><li><span class="n">2</span><span><b>Health open tasks</b><small>What Health is working on</small></span></li><li><span class="n">3</span><span><b>Glyph Well, the last 14 days</b><small>Sleep, mood and steps</small></span></li><li class=cited><span class="n">4</span><span><b>Glyph Time, hours by project</b><small>Where the evenings went</small></span></li></ol></div></div></div></div></section>
+<section class="bsec bcap flip" aria-labelledby="save-h"><div class="txt"><h2 id="save-h">Nothing saved until you say so</h2><p class="lede">An agent never quietly writes to your files. When it wants to keep something, it asks, and you press Save or Skip. Every save can be undone.</p></div><div class="mock"><div class="win"><div class="wb"><div class="bai">Done. The Q4 estimate is $2,300 and it is due Jan 15 <span class="cn">1</span>. Want me to keep it?</div><div class="sv live" data-save><span class="si"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 20h14"/></svg></span><span class="st"><b>Pay the Q4 estimate of $2,300 by Jan 15</b><small class="was">Asks to save this to the vault</small><small class="now">Saved to Tax's notes <span class="tk"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span></small></span><button type="button" class="mb skip">Skip</button><button type="button" class="mb g yes">Save</button><button type="button" class="mb undo">Undo</button></div><p class="hint">Try it: press Save.</p></div></div></div></section>
+<section class="bsec bcap" aria-labelledby="hand-h"><div class="txt"><h2 id="hand-h">Say it once. Ben splits the work.</h2><p class="lede">Tell Ben what you want done. He writes a brief for each agent it touches and keeps the thread, so you see who is working and who is waiting on you.</p></div><div class="mock"><div class="win"><div class="wh"><i class="face h-green ben" style="--s:44px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><div><b>Ben</b><small>Chief of staff</small></div></div><div class="wb"><p class="bme">Get the estate plan sorted before the holidays.</p><div class="bai">Three briefs out. I will tell you when each one comes back.</div><div class="brief"><i class="face h-violet" style="--s:34px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><span><b>To Estate</b><small>List what the will is missing after the move.</small></span><em class="dot-g">Working</em></div><div class="brief"><i class="face h-azure" style="--s:34px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><span><b>To Tax</b><small>Check whether the house changes this year's estimate.</small></span><em class="dot-a">Waiting on you</em></div><div class="brief"><i class="face h-pink" style="--s:34px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><span><b>To Family</b><small>Find an evening both of you are free for the attorney.</small></span><em class="dot-q">Done</em></div><p class="note2">Tax has a question for you. Estate is still working.</p></div></div></div></section>
+<section class="bsec bcap flip" aria-labelledby="team-h"><div class="txt"><h2 id="team-h">The whole team on one screen</h2><p class="lede">What each agent works toward, what it is doing now and when it last needed you. A green dot is working, amber is waiting on you.</p></div><div class="mock"><picture><source media="(max-width:700px)" srcset="/bot/team-table-900.webp" width="900" height="723"><img class="shotx" src="/bot/team-800.webp" srcset="/bot/team-800.webp 800w, /bot/team-1600.webp 1600w" sizes="(min-width:960px) 52vw, 92vw" width="1600" height="981" loading="lazy" alt="The team screen in Glyph Bot: Ben and nine domain agents, each with its own colour, what it works toward, what it is doing now, and when it last needed you"></picture></div></section>
+<section class="bsec bcap" aria-labelledby="sw-h"><div class="txt"><h2 id="sw-h">Your files, a switch each</h2><p class="lede">Your agents read your vault and the files of the Glyph apps you use. Each source has its own switch.</p></div><div class="mock"><div class="win"><div class="wb sw"><b class="swh">What your agents may read</b><label><span><b>Your vault</b><small>Notes, tasks and memory for every area</small></span><input type="checkbox" role="switch" checked><i aria-hidden="true"></i></label><label><span><b>Glyph Well</b><small>Sleep, mood, food and symptoms</small></span><input type="checkbox" role="switch" checked><i aria-hidden="true"></i></label><label><span><b>Glyph Time</b><small>Hours by project</small></span><input type="checkbox" role="switch" checked><i aria-hidden="true"></i></label><label><span><b>Glyph Jot</b><small>What you said and wrote down</small></span><input type="checkbox" role="switch" checked><i aria-hidden="true"></i></label><label><span><b>Glyph CRM</b><small>People, places and things</small></span><input type="checkbox" role="switch"><i aria-hidden="true"></i></label><label><span><b>Glyph Omega</b><small>Your goals and what you value</small></span><input type="checkbox" role="switch" checked><i aria-hidden="true"></i></label><p class="hint">Off means no agent opens it. Nothing is ever changed in place.</p></div></div></div></section>
+<section class="bsec bcap phonesec" aria-labelledby="ph-h"><div class="txt"><h2 id="ph-h">Answer from your iPhone</h2>
+  <p class="lede">Your Mac does the work. When an agent needs a yes, it reaches your iPhone, and one tap sends it back.</p>
+  <ul class="bpts"><li><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Talks only to your own Mac</li><li><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Money always comes to you first</li><li><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>The iPhone app is in testing</li></ul></div>
+  <div class="mock"><div class="phone" aria-label="Glyph Bot on the iPhone: Estate asks to book the attorney call, with Approve and Not now" role="img"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span class="bt"></span></div><div class="ph"><span class="bk"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></span><span class="ptt"><i class="face h-violet" style="--s:26px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><b>Estate</b></span><span></span></div><div class="pb"><p class="pme">Find a time for the will.</p><div class="pai"><i class="face h-violet" style="--s:28px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><p>Thursday at 10:00 is free for both of you. I need your yes before I book it.</p></div><div class="appr" data-appr><small>Estate asks</small><b>Book the intake call with the attorney</b><span class="det">Thursday, 10:00 · 45 minutes · $250 fee</span><span class="brow"><button type="button" class="yesb">Approve</button><button type="button" class="nope">Not now</button></span><span class="done"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Approved. Estate is booking it.</span></div></div><div class="pc"><span class="plus"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="fld">Message Estate</span><span class="mic"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM5 11a7 7 0 0014 0M12 18v3"/></svg></span></div></div></div></div></section>
+<section class="bsec stk" aria-labelledby="stk-h">
+  <div class="sticker"><div class="crew small" aria-hidden="true"><i class="face h-magenta bob" style="--s:25px;--bo:5.2s;--bl:4.6s;--dl:0.00s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-pink bob" style="--s:31px;--bo:6.4s;--bl:6.1s;--dl:4.17s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-violet bob" style="--s:38px;--bo:7.3s;--bl:3.8s;--dl:3.34s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-azure bob" style="--s:46px;--bo:5.8s;--bl:7.2s;--dl:2.51s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-green ben bob" style="--s:62px;--bo:6.9s;--bl:5.3s;--dl:1.68s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-teal bob" style="--s:46px;--bo:5.2s;--bl:4.6s;--dl:0.85s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-coral bob" style="--s:38px;--bo:6.4s;--bl:6.1s;--dl:0.02s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-indigo bob" style="--s:31px;--bo:7.3s;--bl:3.8s;--dl:4.19s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i><i class="face h-persimmon bob" style="--s:25px;--bo:5.8s;--bl:7.2s;--dl:3.36s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i></div>
+    <h2 id="stk-h">Hire your team.<br>It's free.</h2>
+    <p>Ben and an agent for every part of your life, on your Mac, over your own files.</p>
+    <div class="sb2"><a class="btn inv" href="https://github.com/fru-dev3/glyph-studio/releases/download/native/Glyph-Native.dmg" data-dmg="fru-dev3/glyph-studio@native" data-track="file_download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg><span>Install Glyph Native</span></a>
+    <a class="btn ghostw" href="https://github.com/fru-dev3/glyph-studio" data-track="star_on_github"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span>Star on GitHub</span></a></div>
+    <small class="req">macOS 26 on an Apple silicon Mac · Free and open source</small>
+    <span class="stamp" aria-hidden="true"><b>Free</b>and open source</span>
+  </div>
+</section>
+</div>
+<!-- /bot:more -->
 
 <dialog class="sheet" id="features" aria-labelledby="feat-h">
   <div class="fhead"><img src="/family/studio-tile.svg" width="40" height="40" alt=""><h2 id="feat-h">Everything Glyph Bot does</h2><button type="button" class="fclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -136,5 +340,35 @@
   </div>
 </footer>
 <script src="/site.js"></script>
+<script id="bot-more-js">
+// /bot: the job tabs, the Save card and the iPhone's Approve, all drawn in HTML.
+(() => {
+  const tabs = [...document.querySelectorAll(".jtabs [role=tab]")];
+  const pick = (t, focus) => {
+    tabs.forEach((b) => { const on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
+    if (focus) t.focus();
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => pick(b));
+    b.addEventListener("keydown", (e) => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+      if (e.key === "Home") { e.preventDefault(); pick(tabs[0], true); }
+      if (e.key === "End") { e.preventDefault(); pick(tabs[tabs.length - 1], true); }
+    });
+  });
+  document.querySelectorAll("[data-save]").forEach((c) => c.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    c.classList.remove("saved", "skipped");
+    if (b.classList.contains("yes")) c.classList.add("saved");
+    else if (b.classList.contains("skip")) c.classList.add("skipped");
+  }));
+  document.querySelectorAll("[data-appr]").forEach((c) => c.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    c.classList.add(b.classList.contains("yesb") ? "approved" : "later");
+  }));
+})();
+</script>
 </body>
 </html>
