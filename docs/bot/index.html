@@ -222,11 +222,26 @@ body[data-page=bot] main .alt .tile{background:#fff}
 body[data-page=bot] main .ours b{color:#7EE27E}
 body[data-page=bot] main .btn.star{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#F5F5F7}
 body[data-page=bot] main .love{color:#9CEB9C}
-body[data-page=bot] main .btn.star .count{color:#B8F5B8;background:rgba(126,226,126,.18)}
+body[data-page=bot] main .btn.star .count{color:#006B00;background:rgba(0,128,0,.12)}
 body[data-page=bot] main .proof{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#F5F5F7}
 body[data-page=bot] main .proof a{color:#F5F5F7}
 body[data-page=bot] main .ver{background:rgba(126,226,126,.16);color:#9CEB9C;border-color:rgba(126,226,126,.35)}
-body[data-page=bot] main .btn.go{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14px 40px rgba(0,128,0,.55)}
+body[data-page=bot] main .btn.go{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#2DBB2D,#0A8F0A 55%,#006B00);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.18),0 0 0 1px rgba(126,226,126,.45),0 18px 44px rgba(0,150,0,.5),0 0 90px rgba(80,220,80,.28);
+  transition:transform .25s cubic-bezier(.34,1.6,.55,1),box-shadow .25s}
+body[data-page=bot] main .btn.go::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);translate:-120% 0;animation:sheen 4.2s ease-in-out 1.5s infinite;pointer-events:none}
+@keyframes sheen{0%,62%{translate:-120% 0}100%{translate:120% 0}}
+body[data-page=bot] main .btn.go:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.18),0 0 0 1px rgba(150,240,150,.6),0 24px 54px rgba(0,150,0,.6),0 0 110px rgba(80,220,80,.38)}
+body[data-page=bot] main .btn.go:active{transform:scale(.98)}
+body[data-page=bot] main .btn.go .dlc{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+body[data-page=bot] main .btn.star{border-radius:18px;background:linear-gradient(#fff,#EEF5EE);color:#0B1A10;border:0;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08),0 16px 36px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.34,1.6,.55,1)}
+body[data-page=bot] main .btn.star:hover{transform:translateY(-3px) rotate(-1deg);color:#0B1A10}
+body[data-page=bot] main .btn.star>svg{color:#008000;transition:rotate .5s cubic-bezier(.34,1.6,.55,1)}
+body[data-page=bot] main .btn.star:hover>svg{rotate:72deg}
+body[data-page=bot] main .badges{gap:8px;flex-wrap:nowrap}
+body[data-page=bot] main .badges li{font-size:clamp(13px,1.6vh,15px);white-space:nowrap;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#E6F2E8;backdrop-filter:blur(6px)}
+body[data-page=bot] main .badges svg{color:#7EE27E}
+body[data-page=bot] main .nat{color:#CFE3D2}
 
 /* the team on a cloud, waking */
 .crew.hero{translate:0 0;animation:float 5.6s ease-in-out infinite}
@@ -366,12 +381,12 @@ body[data-page=bot] main .btn.go{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14
 .bsec.rise{opacity:0;translate:0 40px;transition:opacity .8s,translate .9s cubic-bezier(.16,1,.3,1)}
 .bsec.rise.in{opacity:1;translate:0 0}
 @media (max-width:860px){.bcap.phonesec{border-radius:28px}.phonesec .mock{margin-bottom:-120px}.phonesec .crew.cloudy{display:none}}
-@media (prefers-reduced-motion:reduce){.crew.hero,.face.hop,.zz i{animation:none!important}.bsec.rise{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){body[data-page=bot] main .btn.go::after,.crew.hero,.face.hop,.zz i{animation:none!important}.bsec.rise{opacity:1;translate:0 0}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://fru.dev/#org","name":"fru.dev","legalName":"Inspired Nation, LLC","url":"https://fru.dev","logo":"https://fru.dev/icon-512.png","sameAs":["https://github.com/fru-dev3"]},
- {"@type":"SoftwareApplication","@id":"https://glyph.fru.dev/bot#app","name":"Glyph Bot","alternateName":["Glyph Studio","Prevail"],
+ {"@type":"SoftwareApplication","@id":"https://glyph.fru.dev/bot#app","name":"Glyph Bot",
   "applicationCategory":"ProductivityApplication","operatingSystem":"macOS 26 or later (Apple silicon)","softwareVersion":"1.0.0",
   "url":"https://glyph.fru.dev/bot","downloadUrl":"https://github.com/fru-dev3/glyph-studio/releases/latest",
   "codeRepository":"https://github.com/fru-dev3/glyph-studio","isAccessibleForFree":true,
@@ -407,13 +422,13 @@ body[data-page=bot] main .btn.go{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14
   <div class="qa"><div class="qa-l">
     <h2 id="faq-h">Questions</h2><p class="pl">Straight answers about Glyph Bot. Anything else, <a href="https://github.com/fru-dev3/glyph-studio/issues">ask on GitHub</a>.</p>
     <p class="qa-more"><a href="https://github.com/fru-dev3/glyph-studio/releases/download/native/Glyph-Native.dmg" data-dmg="fru-dev3/glyph-studio@native" data-track="file_download"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Install Glyph Native</a><a href="/support" data-track="support_click"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Support Glyph</a></p>
-  </div><div class="qa-r"><details class="qi" name="faq" open><summary><span class="no">01</span><span class="q">Is Glyph Bot free?</span></summary><p>Yes, free and open source under the MIT license.</p></details><details class="qi" name="faq"><summary><span class="no">02</span><span class="q">Which AI does it use?</span></summary><p>The AI tools you already use, such as Claude Code, Codex, Gemini, or local models. Their own terms and prices apply.</p></details><details class="qi" name="faq"><summary><span class="no">03</span><span class="q">Where are my chats kept?</span></summary><p>As plain files in your own vault. fru.dev runs no server for Glyph Bot.</p></details><details class="qi" name="faq"><summary><span class="no">04</span><span class="q">Can I control what agents read?</span></summary><p>Yes. Each source, from your vault to each Glyph app&#x27;s files, has its own switch.</p></details><details class="qi" name="faq"><summary><span class="no">05</span><span class="q">What do I need?</span></summary><p>An Apple silicon Mac on macOS 26 or later.</p></details><details class="qi" name="faq"><summary><span class="no">06</span><span class="q">What was it called before?</span></summary><p>Glyph Studio, and before that Prevail.</p></details><details class="qi" name="faq"><summary><span class="no">07</span><span class="q">How can I support Glyph?</span></summary><p>Every app stays free. If Glyph saves you a subscription, you can support it monthly or once at glyph.fru.dev/support. Nothing is locked.</p></details></div></div>
+  </div><div class="qa-r"><details class="qi" name="faq" open><summary><span class="no">01</span><span class="q">Is Glyph Bot free?</span></summary><p>Yes, free and open source under the MIT license.</p></details><details class="qi" name="faq"><summary><span class="no">02</span><span class="q">Which AI does it use?</span></summary><p>The AI tools you already use, such as Claude Code, Codex, Gemini, or local models. Their own terms and prices apply.</p></details><details class="qi" name="faq"><summary><span class="no">03</span><span class="q">Where are my chats kept?</span></summary><p>As plain files in your own vault. fru.dev runs no server for Glyph Bot.</p></details><details class="qi" name="faq"><summary><span class="no">04</span><span class="q">Can I control what agents read?</span></summary><p>Yes. Each source, from your vault to each Glyph app&#x27;s files, has its own switch.</p></details><details class="qi" name="faq"><summary><span class="no">05</span><span class="q">What do I need?</span></summary><p>An Apple silicon Mac on macOS 26 or later.</p></details><details class="qi" name="faq"><summary><span class="no">06</span><span class="q">How can I support Glyph?</span></summary><p>Every app stays free. If Glyph saves you a subscription, you can support it monthly or once at glyph.fru.dev/support. Nothing is locked.</p></details></div></div>
 </div></section>
 <!-- /ribbon -->
 <main>
   <div class="left">
     <div class="top">
-      <a class="brand" href="/bot"><img class="icon" src="/family/studio-tile.svg" width="72" height="72" alt=""><div><b>Glyph Bot<small class="ver" data-version="fru-dev3/glyph-studio" title="Latest release">v1.0.0</small></b><span>The agentic harness <i>formerly Glyph Studio and Prevail</i></span></div></a>
+      <a class="brand" href="/bot"><img class="icon" src="/family/studio-tile.svg" width="72" height="72" alt=""><div><b>Glyph Bot<small class="ver" data-version="fru-dev3/glyph-studio" title="Latest release">v1.0.0</small></b><span>The agentic harness</span></div></a>
       <h1 data-lines='["One you own.","It&#39;s free.","In your files."]'>Every AI. <em><span id="said">One you own.</span><i class="caret" aria-hidden="true"></i></em></h1>
     </div>
     <div class="alt agents" aria-label="Instead of an always-on personal agent (OpenAI Dots, Meta Muse, Anthropic Claude, Google Gemini, xAI Grok Bot, Instinct or Hermes Agent), Glyph Bot is free on GitHub, with your memory in your own files">
