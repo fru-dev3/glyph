@@ -257,13 +257,54 @@ body[data-page=bot] main .btn.go{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14
 /* the app, playing: a window drawn in HTML, sized like the screenshot it replaces */
 .live{position:relative;container-type:size;border-radius:16px;overflow:hidden;background:#1C1C1E;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 90px rgba(0,0,0,.55),0 0 120px rgba(0,128,0,.25)}
 .live>img{display:block;width:100%;height:100%;object-fit:cover}
-.lv{position:absolute;inset:0;display:grid;grid-template-columns:29% 1fr;grid-template-rows:auto minmax(0,1fr);font-size:1.5cqw;line-height:1.4;color:#F5F5F7;text-align:left;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
-.lv-bar{grid-column:1/-1;display:flex;align-items:center;gap:.5em;padding:.75em 1em;border-bottom:1px solid rgba(255,255,255,.08);background:#232325;font-weight:700;font-size:.92em}
-.lv-bar i{width:.85em;height:.85em;border-radius:50%;background:#FF5F57}.lv-bar i:nth-child(2){background:#FEBC2E}.lv-bar i:nth-child(3){background:#28C840;margin-right:.8em}
-.lv-bar span{color:#A9ADA9;font-weight:600;margin-left:auto;font-size:.9em}
-.lv-rail{background:#232325;border-right:1px solid rgba(255,255,255,.07);padding:.8em .6em;display:flex;flex-direction:column;gap:.2em;overflow:hidden}
-.lv-srch{margin:0 .2em .6em;padding:.45em .8em;border-radius:999px;background:rgba(255,255,255,.07);color:#8E918E;font-size:.9em}
-.lv-h{margin:.5em .5em .2em;font-size:.78em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8E918E}
+.lv{position:absolute;inset:0;display:grid;grid-template-columns:6.4% 30% minmax(0,1fr);grid-template-rows:minmax(0,1fr);font-size:1.36cqw;line-height:1.4;color:#F5F5F7;text-align:left;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
+.lv .ic{display:grid;place-items:center;flex:none;width:2.2em;height:2.2em;border-radius:50%;background:rgba(255,255,255,.08);color:#D8DAD8}
+.lv .ic svg{width:1.1em;height:1.1em}
+.lv-rib{display:flex;flex-direction:column;align-items:center;gap:.55em;padding:2.6em 0 1em;background:#18181A;border-right:1px solid rgba(255,255,255,.07)}
+.lv-rib hr{width:50%;border:0;border-top:1px solid rgba(255,255,255,.12);margin:.1em 0}
+.lv-rib .rf{position:relative}.lv-rib .rf .face{--s:2.7em}
+.lv-rib .rf b{position:absolute;right:-.35em;bottom:-.3em;display:grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:#5E4FB8;border:.18em solid #18181A;font-size:.8em}
+.lv-rib .plus{margin-top:auto;background:none}
+.lv-rail{background:#232325;border-right:1px solid rgba(255,255,255,.07);padding:.6em .7em 0;display:flex;flex-direction:column;gap:.45em;overflow:hidden;min-height:0}
+.lv-brand{display:flex;align-items:center;gap:.5em;font-weight:800;font-size:1.06em}
+.lv-brand .dots3{display:flex;gap:.35em;margin-right:.4em}.lv-brand .dots3 i{width:.75em;height:.75em;border-radius:50%;background:#FF5F57}.lv-brand .dots3 i:nth-child(2){background:#FEBC2E}.lv-brand .dots3 i:nth-child(3){background:#28C840}
+.lv-brand img{width:1.6em;height:1.6em;border-radius:.4em}
+.lv-srow{display:flex;gap:.4em;align-items:center}
+.lv-srch{flex:1;display:flex;align-items:center;gap:.45em;padding:.45em .8em;border-radius:999px;background:rgba(255,255,255,.07);color:#8E918E;font-size:.9em}.lv-srch svg{width:1em;height:1em}
+.lv-fil{display:flex;gap:.35em}.lv-fil span{padding:.28em .75em;border-radius:999px;background:rgba(255,255,255,.08);font-size:.86em;font-weight:600}.lv-fil span.on{background:#F5F5F7;color:#111}
+.lv-scroll{flex:1;min-height:0;overflow:hidden;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.lv-h{display:flex;align-items:center;gap:.45em;margin:.55em .4em .15em;font-size:.86em;font-weight:700;color:#A3A7A3}.lv-h svg{width:1.05em;height:1.05em}
+.lv-h em{margin-left:auto;font-style:normal;color:#8E918E}
+.lv-team{display:flex;align-items:center;gap:.65em;padding:.4em .5em .4em 1.2em}
+.lv-team .stack{position:relative;flex:none;width:2.9em;height:2.6em}
+.lv-team .stack .face{--s:1.55em;position:absolute;box-shadow:0 0 0 .12em #232325}
+.lv-team .stack .face:nth-child(1){left:.6em;top:0;z-index:2}.lv-team .stack .face:nth-child(2){left:0;top:1em}.lv-team .stack .face:nth-child(3){left:1.25em;top:1.05em;z-index:3}
+.lv-team .crown{position:absolute;left:.95em;top:-.75em;width:.85em;color:#3DD13D}.lv-team .crown svg{width:100%;fill:#3DD13D;stroke:none}
+.lv-team span{min-width:0}.lv-team b{display:block;font-size:.98em}
+.lv-team small{display:block;color:#A3A7A3;font-size:.82em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-team small.m{display:flex;align-items:center;gap:.35em;color:#8E918E}.lv-team small.m svg{width:1em;height:1em}
+.lv-scroll>.lv-row:not(:first-child){margin-left:.7em}
+.lv-scroll>.lv-row:first-child .face{--s:2.7em}
+.lv-card{margin:0 0 .5em;border-radius:1.1em;overflow:hidden;background:#2C2C2E;padding-bottom:.75em}
+.lv-card .sc{position:relative;height:5.6em;background:linear-gradient(#03190A,#0A3A17)}
+.lv-card .sc canvas{position:absolute;inset:0;width:100%;height:100%}
+.lv-card .crew.mini{position:absolute;left:50%;bottom:.6em;translate:-50% 0;display:flex;gap:.15em;animation:float 5.6s ease-in-out infinite}
+.lv-card .crew.mini .face{--s:2.1em;margin:0}
+.lv-card .crew.mini .cloud{left:-.9em;right:-.9em;bottom:-.75em;height:1.5em}
+.lv-card b{display:block;margin:.55em .8em 0;font-size:.98em}
+.lv-card small{display:block;margin:.15em .8em 0;color:#A3A7A3;font-size:.82em;line-height:1.3}.lv-card small strong{color:#D8DAD8}
+.lv-card .go{display:inline-block;margin:.5em .8em 0;padding:.35em .9em;border-radius:999px;background:#008000;font-size:.84em;font-weight:700}
+.lv-foot{display:flex;align-items:center;gap:.5em;padding:.5em 0 .6em;border-top:1px solid rgba(255,255,255,.07);color:#A3A7A3;font-size:.86em}
+.lv-foot span{flex:1;display:flex;align-items:center;gap:.4em}.lv-foot .gd{width:.55em;height:.55em;border-radius:50%;background:#3DD13D}
+.lv-foot .ic{background:none;width:1.8em;height:1.8em}
+.lv-head span{flex:1;min-width:0}.lv-head small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-comp .plus{width:1.9em;height:1.9em}
+.lv-home{display:flex;flex-direction:column;gap:.55em;align-self:stretch}
+.lv-lab{color:#A3A7A3;font-size:.9em;margin-top:.3em}
+.lv-chips{display:flex;flex-wrap:wrap;gap:.45em}.lv-chips span{padding:.45em 1em;border-radius:999px;border:1px solid rgba(255,255,255,.14)}
+.lv-idea{display:flex;gap:.6em;align-items:flex-start;padding:.7em .9em;border-radius:1em;background:#2C2C2E}.lv-idea svg{flex:none;width:1.2em;height:1.2em;color:#3DD13D}
+.lv-reads{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin-top:.3em}.lv-reads span:not(.lv-lab){padding:.25em .75em;border-radius:999px;border:1px solid rgba(255,255,255,.14);font-size:.86em}
+.lv-reads .lv-lab{margin:0 .2em 0 0}
 .lv-row{position:relative;display:flex;align-items:center;gap:.65em;padding:.45em .5em;border-radius:.8em;transition:background .3s}
 .lv-row.on{background:rgba(255,255,255,.09)}
 .lv-row .face{--s:2.3em}
@@ -659,18 +700,39 @@ body[data-page=bot] main .btn.go{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14
   // ---------- the app, playing ----------
   const live = $(".live");
   if (!live) return;
-  const F = (hue, extra = "") => `<i class="face h-${hue} ${extra}"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i>`;
-  const team = [["ben", "green", "Ben", "What needs me this week?", "ben"], ["tax", "azure", "Tax", "The Q4 estimate is drafted"], ["estate", "violet", "Estate", "Wants a yes on the call"],
-    ["wealth", "teal", "Wealth", "Monthly review is ready"], ["health", "coral", "Health", "Sleep is up on last week"], ["career", "indigo", "Career", "Two goals in focus"], ["family", "pink", "Family", "Weekend plans"]];
-  const rows = team.map(([id, hue, name, last, x]) => `<div class="lv-row${id === "ben" ? " on" : ""}" data-a="${id}">${F(hue, x || "")}<span><b>${name}</b><small>${last}</small></span><em></em></div>`).join("");
+  const F = (hue, extra = "") => `<i class="face h-${hue} ${extra}" style="--bl:${(3.6 + Math.random() * 3).toFixed(2)}s;--dl:${(-Math.random() * 6).toFixed(2)}s"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ey"><rect x="29" y="30" width="13" height="22" rx="6.5"/><rect x="58" y="30" width="13" height="22" rx="6.5"/></g><path d="M36 63q14 12 28 0"/></svg></i>`;
+  const team = [["ben", "green", "Ben", "What needs me this week?", "ben"], ["estate", "violet", "Estate", "Wants a yes on the call"], ["tax", "azure", "Tax", "The Q4 estimate is drafted"],
+    ["wealth", "teal", "Wealth", "Monthly review is ready"], ["career", "indigo", "Career", "Two goals in focus"], ["health", "coral", "Health", "Sleep is up on last week"], ["business", "persimmon", "Business", "Invoices sent"], ["family", "pink", "Family", "Weekend plans"]];
+  const row1 = ([id, hue, name, last, x]) => `<div class="lv-row${id === "ben" ? " on" : ""}" data-a="${id}">${F(hue, x || "")}<span><b>${name}</b><small>${last}</small></span><em></em></div>`;
+  const I = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  const people = "M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3 3 0 100-6 3 3 0 000 6M21 19v-1a4 4 0 00-3-3.9M16 4.1a3 3 0 010 5.8";
+  const teamRow = (name, goal, meta, hues) => `<div class="lv-team"><span class="stack">${hues.map((h, i) => F(h, i ? "" : "lead")).join("")}<i class="crown">${I("M3 8l4 4 5-7 5 7 4-4-2 10H5z")}</i></span><span><b>${name}</b><small>${goal}</small><small class="m">${I(people)}${meta}</small></span></div>`;
+  const ribbon = `<div class="lv-rib"><i class="ic">${I("M4 5h16v14H4zM9 5v14")}</i><i class="ic">${I(people)}</i><hr>${team.slice(0, 6).map(([id, hue, , , x], i) => `<span class="rf">${F(hue, x || "")}${i === 2 ? "<b>1</b>" : ""}</span>`).join("")}<i class="ic plus">${I("M12 5v14M5 12h14")}</i></div>`;
   const send = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  const home = `<div class="lv-home"><div class="lv-lab">Ask Ben</div><div class="lv-chips"><span>What needs me tonight?</span><span>What should I do today?</span></div>
+    <div class="lv-lab">Ideas</div><div class="lv-idea">${I("M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0012 3")}The Q4 estimate is due Jan 15. Pay it now or wait for the December numbers?</div>
+    <div class="lv-idea">${I("M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0012 3")}Nobody has looked at the estate plan since July. Book the review?</div>
+    <div class="lv-reads"><span class="lv-lab">Reads</span><span>Well</span><span>Time</span><span>Jot</span><span>People</span><span>Goals</span></div></div>`;
   live.innerHTML = `<div class="lv" aria-hidden="true">
-    <div class="lv-bar"><i></i><i></i><i></i>Glyph Bot<span>Your vault</span></div>
-    <div class="lv-rail"><div class="lv-srch">Search agents and chats</div><div class="lv-h">Agents</div>${rows}</div>
-    <div class="lv-chat"><div class="lv-head">${F("green", "ben")}<span><b>Ben</b><small>Chief of staff</small></span></div>
+    ${ribbon}
+    <div class="lv-rail"><div class="lv-brand"><i class="dots3"><i></i><i></i><i></i></i><img src="/family/studio-tile.svg" alt="">Glyph Bot</div>
+      <div class="lv-srow"><div class="lv-srch">${I("M11 18a7 7 0 100-14 7 7 0 000 14M21 21l-5-5")}Search agents and chats</div><i class="ic">${I("M12 5v14M5 12h14")}</i></div>
+      <div class="lv-fil"><span class="on">All</span><span>Needs you 2</span><span>Sources</span></div>
+      <div class="lv-scroll">${row1(team[0])}
+        <div class="lv-h">${I(people)}Teams<em>2</em></div>
+        ${teamRow("Estate plan refresh", "A signed will with guardians named", "3 · Dec 31", ["violet", "pink", "teal"])}
+        ${teamRow("Spring trip to Lisbon", "A week in Lisbon, booked and paid", "2 · Apr 10", ["pink", "teal"])}
+        <div class="lv-h">${I("M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8")}Agents</div>
+        ${team.slice(1).map(row1).join("")}</div>
+      <div class="lv-card"><div class="sc"><canvas></canvas><div class="crew mini">${F("green", "ben")}${F("violet")}${F("azure")}<i class="cloud"></i></div></div>
+        <b>Answer from your iPhone</b><small><strong>Your agents keep working on this Mac.</strong> Reply from anywhere.</small><span class="go">Set up the iPhone ›</span></div>
+      <div class="lv-foot"><i class="ic">${I("M12 15a3 3 0 100-6 3 3 0 000 6M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z")}</i><span><i class="gd"></i>Your vault</span><i class="ic">${I("M7 2h10v20H7zM11 18h2")}</i></div>
+    </div>
+    <div class="lv-chat"><div class="lv-head">${F("green", "ben")}<span><b>Ben</b><small>Chief of staff · works toward: Make steady progress. Look after the people who matter.</small></span><i class="ic">${I("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z")}</i></div>
       <div class="lv-body"></div>
-      <div class="lv-comp"><span>Message Ben</span><i class="lv-send">${send}</i></div></div>
+      <div class="lv-comp"><i class="ic plus">${I("M12 5v14M5 12h14")}</i><span>Message Ben</span><i class="lv-send">${send}</i></div></div>
     <svg class="lv-ptr" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div>`;
+  { const c = $(".lv-card canvas", live); night(c, { seed: 9, stars: 14, sky: .5, moon: (w, h) => [w * .16, h * .32, Math.max(8, h * .14)], laptop: (w, h) => [w * .86, h * .86], hills: [[.12, .45], [0, 1]], scale: (w, h) => Math.max(.45, h / 150) }); }
   const lv = $(".lv", live), body = $(".lv-body", lv), comp = $(".lv-comp span", lv), sendB = $(".lv-send", lv), head = $(".lv-head .face", lv), ptr = $(".lv-ptr", lv);
   $$(".face", lv).forEach(dress);
   const row = (id) => $(`.lv-row[data-a="${id}"]`, lv);
@@ -692,7 +754,7 @@ body[data-page=bot] main .btn.go{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14
   ptr.style.translate = "75cqw 80cqh";
   (async function play() {
     for (;;) {
-      body.innerHTML = ""; lv.classList.remove("fade"); comp.textContent = "Message Ben"; comp.classList.remove("typing");
+      body.innerHTML = home; lv.classList.remove("fade"); comp.textContent = "Message Ben"; comp.classList.remove("typing");
       $$(".lv-row", lv).forEach((r) => r.classList.remove("needs", "done")); row("estate").querySelector("small").textContent = "Wants a yes on the call";
       $(".face", row("estate")).classList.remove("happy");
       await wait(900);
@@ -701,6 +763,7 @@ body[data-page=bot] main .btn.go{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14
       for (const ch of "What needs me this week?") { comp.textContent += ch; await wait(42 + Math.random() * 50); }
       sendB.classList.add("ready"); await point(sendB); sendB.classList.add("press"); await wait(140); sendB.classList.remove("press", "ready");
       comp.classList.remove("typing"); comp.textContent = "Message Ben"; ptr.style.opacity = 0;
+      $(".lv-home", body)?.remove();
       add('<div class="lv-me">What needs me this week?</div>'); await wait(500);
       // Ben thinks: his face becomes three dots, the sources light up as he reads
       head.classList.add("think");
