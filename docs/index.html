@@ -31,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/night.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://fru.dev/#org","name":"fru.dev","legalName":"Inspired Nation, LLC","url":"https://fru.dev","logo":"https://fru.dev/icon-512.png","sameAs":["https://github.com/fru-dev3"]},
@@ -210,8 +211,36 @@
 /* The hand-written note needs its whole height, or it lies across the logos below. */
 @media (min-width:960px) and (min-height:720px){.left .cta.loved{margin-bottom:calc(clamp(54px,7vh,72px) + clamp(22px,3.1vh,29px) + 6px)}}
 </style>
+<style id="home-night">
+/* the home at night (Fru, 2026-12-05): each app plays live on the stage, the strip of apps is glass */
+body.at-night .stage{background:transparent;border:0;box-shadow:none;overflow:visible}
+body.at-night .slide{padding:0}
+body.at-night .slide>img{border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 90px rgba(0,0,0,.55),0 0 120px rgba(0,128,0,.25)}
+body.at-night .slide .live{width:100%;height:100%}
+body.at-night .slide.lived>img,body.at-night .slide.lived>video,body.at-night .slide.lived>.ph,body.at-night .slide.lived>.panel,body.at-night .slide.lived>.pill{display:none}
+body.at-night .tab{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.13);backdrop-filter:blur(10px);transition:transform .25s cubic-bezier(.34,1.6,.55,1),background .25s}
+body.at-night .tab .st{color:#B9D0BE}body.at-night .tab b{color:#F5F5F7}
+body.at-night .tab .st i{color:#7EE27E}
+body.at-night .tab[aria-selected=true]{background:rgba(255,255,255,.95);border-color:transparent;color:#0B1A10;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+body.at-night .tab[aria-selected=true] b{color:#0B1A10}body.at-night .tab[aria-selected=true] .st{color:#3E5446}body.at-night .tab[aria-selected=true] .st i{color:#008000}
+body.at-night .tab img{filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+body.at-night .cap{color:#D3E6D6}body.at-night .cap a{color:#9CEB9C}
+body.at-night .dots button{background:rgba(255,255,255,.25)}body.at-night .dots button.on{background:#7EE27E}
+body.at-night main .lede b{color:#F5F5F7}
+body.at-night main .plat{color:#CFE3D2}
+/* One install, every app: the icons drop onto a cloud and tick */
+body.at-night .slide.inst{border-radius:22px;overflow:hidden;background:radial-gradient(70% 60% at 50% 30%,rgba(70,160,80,.3),transparent 70%),linear-gradient(#03190A,#0A3A17);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 90px rgba(0,0,0,.5)}
+body.at-night .slide.inst p{color:#F5F5F7}body.at-night .slide.inst em{color:#7EE27E}
+body.at-night .slide.inst li{color:#E6F2E8;position:relative}
+body.at-night .slide.inst.on li{animation:drop .6s cubic-bezier(.34,1.6,.55,1) both;animation-delay:calc(var(--n) * 120ms + .2s)}
+body.at-night .slide.inst li::after{content:"";position:absolute;top:-6%;right:2%;width:30%;aspect-ratio:1;border-radius:50%;background:#008000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/62% no-repeat;box-shadow:0 0 0 3px #0A3A17;scale:0}
+body.at-night .slide.inst.on li::after{animation:tick .4s cubic-bezier(.34,1.8,.55,1) both;animation-delay:calc(var(--n) * 120ms + 1.6s)}
+@keyframes drop{from{opacity:0;translate:0 -40px;scale:.6}}
+@keyframes tick{to{scale:1}}
+@media (prefers-reduced-motion:reduce){body.at-night .slide.inst li,body.at-night .slide.inst li::after{animation:none!important;scale:1}}
+</style>
 </head>
-<body data-page="home">
+<body data-page="home" class="at-night">
 <!-- ribbon -->
 <nav class="ribbon" aria-label="Sections"><a class="home" href="/" title="glyph.fru.dev"><img src="/family/glyph-tile.svg" width="22" height="22" alt="">Home</a><a href="/" data-tab="" aria-current="page">Overview</a><a href="#apps" data-tab="apps">Apps</a><a href="#compare" data-tab="compare">Compare</a><a href="#faq" data-tab="faq">FAQ</a></nav>
 <section class="panel" id="apps" hidden aria-labelledby="apps-h"><a class="pclose" href="/" aria-label="Close, back to the overview" title="Close (Esc)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a><div class="pin wide">
@@ -419,7 +448,7 @@ function show(n){i=n;const b=bs[n];rivals(b.dataset.k);bs.forEach(x=>x.setAttrib
   b.scrollIntoView({block:"nearest",inline:"center"});ds.forEach((d,k)=>d.classList.toggle("on",k===n));capline.textContent=b.dataset.line;if(b.dataset.watch){const w=document.createElement("a");w.className="watch";w.href=b.dataset.watch;w.target="_blank";w.rel="noreferrer";w.dataset.track="watch_demo";w.textContent="Watch the 1-minute demo";capline.append(" ",w)}capgo.textContent=b.dataset.go||"Open "+b.dataset.name;capgo.href=(b.dataset.k==="native"&&window.glyphDmg)||b.dataset.href;fitcap();
   bs.forEach(x=>x.style.removeProperty("--dur"));
   clearTimeout(timer);if(still||held)return;
-  const dur=7;b.style.setProperty("--dur",dur+"s");
+  const dur=window.GlyphNight?.apps?.[({studio:"bot"})[b.dataset.k]||b.dataset.k]?16:7;b.style.setProperty("--dur",dur+"s");
   b.style.animation="none";b.offsetWidth;b.style.animation="";timer=setTimeout(()=>show(nextLead()),dur*1000)}
 // On its own the stage turns only through the apps people install most (Fru, 2026-11-25: lead with Jot and Native);
 // every other app is still one tap away in the row and the dots.
@@ -441,6 +470,25 @@ const st=document.querySelector(".right");
 st.addEventListener("mouseenter",()=>{held=true;clearTimeout(timer);tabs.classList.add("hold")});
 st.addEventListener("mouseleave",()=>{held=false;tabs.classList.remove("hold");show(i)});
 show(0);
+</script>
+<script src="/night.js"></script>
+<script>
+// The home at night: each app on the stage plays its live window (/live/<app>.js), mounted when its slide shows and
+// dropped when it hides, so only the one in front runs. The screenshot stays as the fallback.
+(() => {
+  const K = { studio: "bot" };
+  const slides = [...document.querySelectorAll(".slide")];
+  document.querySelectorAll(".slide.inst li").forEach((li, n) => li.style.setProperty("--n", n));
+  const want = [...new Set(slides.map((s) => K[s.dataset.k] || s.dataset.k).filter((k) => k !== "native"))];
+  const sync = () => slides.forEach((s) => {
+    const k = K[s.dataset.k] || s.dataset.k, mount = window.GlyphNight?.apps?.[k];
+    if (s.classList.contains("on") && mount && !s.querySelector(".live")) { const box = document.createElement("div"); box.className = "live"; s.append(box); s.classList.add("lived"); mount(box); }
+    if (!s.classList.contains("on") && s.querySelector(".live")) { s.querySelector(".live").remove(); s.classList.remove("lived"); }
+  });
+  want.forEach((k) => { const s = document.createElement("script"); s.src = `/live/${k}.js`; s.onerror = () => {}; s.onload = () => sync(); document.body.append(s); });
+  new MutationObserver(sync).observe(document.querySelector(".stage"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+  addEventListener("load", sync); setTimeout(sync, 800);
+})();
 </script>
 </body>
 </html>

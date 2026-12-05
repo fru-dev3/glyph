@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/night.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://fru.dev/#org","name":"fru.dev","legalName":"Inspired Nation, LLC","url":"https://fru.dev","logo":"https://fru.dev/icon-512.png","sameAs":["https://github.com/fru-dev3"]},
@@ -62,7 +63,7 @@
 @media (max-width:440px){.brand span{font-size:min(3.7vw,17px)}}
 </style>
 </head>
-<body data-page="cast">
+<body data-page="cast" class="at-night">
 <!-- ribbon -->
 <nav class="ribbon" aria-label="Sections"><a class="home" href="/" title="glyph.fru.dev"><img src="/family/glyph-tile.svg" width="22" height="22" alt="">Home</a><a href="/cast" data-tab="" aria-current="page"><span class="lf">Overview</span><span class="ls">App</span></a><a href="#how" data-tab="how"><span class="lf">How it works</span><span class="ls">How</span></a><a href="#compare" data-tab="compare">Compare</a><a href="#open" data-tab="open"><span class="lf">Releases</span><span class="ls">Builds</span></a><a href="#faq" data-tab="faq">FAQ</a></nav>
 <section class="panel" id="how" hidden aria-labelledby="how-h"><a class="pclose" href="/cast" aria-label="Close, back to the overview" title="Close (Esc)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a><div class="pin">
@@ -166,6 +167,7 @@
   </div>
 </footer>
 <script src="/site.js"></script>
+<script src="/night.js"></script>
 <script>
 // The screens take turns every six seconds; a tap picks one, hovering holds it.
 const seg=document.querySelector(".seg"),sb=[...seg.querySelectorAll("button")],vw=[...document.querySelectorAll(".view")];

@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/night.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://fru.dev/#org","name":"fru.dev","legalName":"Inspired Nation, LLC","url":"https://fru.dev","logo":"https://fru.dev/icon-512.png","sameAs":["https://github.com/fru-dev3"]},
@@ -66,7 +67,7 @@
 @media (max-width:400px){.pill{font-size:12px;padding:0 14px;gap:8px}}
 </style>
 </head>
-<body data-page="rig">
+<body data-page="rig" class="at-night">
 <!-- ribbon -->
 <nav class="ribbon" aria-label="Sections"><a class="home" href="/" title="glyph.fru.dev"><img src="/family/glyph-tile.svg" width="22" height="22" alt="">Home</a><a href="/rig" data-tab="" aria-current="page"><span class="lf">Overview</span><span class="ls">App</span></a><a href="#how" data-tab="how"><span class="lf">How it works</span><span class="ls">How</span></a><a href="#compare" data-tab="compare">Compare</a><a href="#open" data-tab="open"><span class="lf">In the open</span><span class="ls">Open</span></a><a href="#faq" data-tab="faq">FAQ</a></nav>
 <section class="panel" id="how" hidden aria-labelledby="how-h"><a class="pclose" href="/rig" aria-label="Close, back to the overview" title="Close (Esc)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a><div class="pin">
@@ -99,7 +100,7 @@
 <main>
   <div class="left">
     <div class="top">
-      <a class="brand" href="/rig"><img class="icon" src="/family/rig-tile.svg" width="72" height="72" alt=""><div><b>Glyph Rig<small class="ver" data-version="fru-dev3/glyph" title="Latest release">v0.9.1</small></b><span>Where your agents run <i>formerly Glyph Code</i></span></div></a>
+      <a class="brand" href="/rig"><img class="icon" src="/family/rig-tile.svg" width="72" height="72" alt=""><div><b>Glyph Rig<small class="ver" data-version="fru-dev3/glyph" title="Latest release">v0.9.1</small></b><span>Where your agents run</span></div></a>
       <h1 data-lines='["Named.","Connected.","Managed."]'>Every harness. <em><span id="said">Named.</span><i class="caret" aria-hidden="true"></i></em></h1>
     </div>
     <div class="alt" aria-label="Claude, Codex, Gemini and Cursor, each session with one identity: Glyph Rig">
@@ -164,6 +165,7 @@
   </div>
 </footer>
 <script src="/site.js"></script>
+<script src="/night.js"></script>
 <script>
 // The pill builds a session name token by token, in step with the headline.
 const nm=document.getElementById("nm");
