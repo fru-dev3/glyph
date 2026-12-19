@@ -8,28 +8,35 @@
   if (window.__fruSupport) return;
   window.__fruSupport = true;
   const host = location.hostname;
-  if (/^\/support\/?$/.test(location.pathname)) return;
+  // Never run on /support or /admin routes (defense-in-depth for admin panels).
+  if (/^\/(support|admin)(\/|$)/i.test(location.pathname)) return;
+  try { if (sessionStorage.getItem("fru:support-dismissed") === "1") return; } catch {}
 
   const css = `
-#fru-support{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + var(--fru-support-lift,0px) + env(safe-area-inset-bottom));z-index:2147483000;
-  display:inline-flex;align-items:center;gap:8px;padding:10px 18px 10px 13px;border-radius:14px;background:#008000;color:#fff!important;text-decoration:none!important;
-  font:700 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.005em;
-  box-shadow:0 10px 26px rgba(0,60,0,.32);transition:transform .2s,box-shadow .2s,background .2s}
-#fru-support:hover{transform:translateY(-2px);background:#006e00;box-shadow:0 14px 32px rgba(0,60,0,.42)}
-#fru-support:focus-visible{outline:3px solid #0B1A10;outline-offset:3px}
-#fru-support svg{width:26px;height:26px;flex:none;margin-top:-2px}
+#fru-support-wrap{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + var(--fru-support-lift,0px) + env(safe-area-inset-bottom));z-index:2147483000;
+  display:inline-flex;align-items:center;border-radius:999px;background:#008000;box-shadow:0 8px 22px rgba(0,60,0,.32);transition:transform .2s,box-shadow .2s,background .2s}
+#fru-support-wrap:hover{transform:translateY(-2px);background:#006e00;box-shadow:0 12px 28px rgba(0,60,0,.4)}
+#fru-support{display:inline-flex;align-items:center;gap:7px;padding:8px 12px 8px 13px;color:#fff!important;text-decoration:none!important;
+  font:700 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.005em}
+#fru-support:focus-visible,#fru-support-x:focus-visible{outline:3px solid #0B1A10;outline-offset:2px;border-radius:999px}
+#fru-support svg{width:20px;height:20px;flex:none;margin-top:-1px}
 #fru-support .steam{animation:fru-steam 2.4s ease-in-out infinite}
 #fru-support .steam:nth-of-type(2){animation-delay:.4s}
+#fru-support-x{appearance:none;border:0;border-left:1px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.88);cursor:pointer;
+  padding:8px 10px 8px 8px;font:700 14px/1 -apple-system,BlinkMacSystemFont,sans-serif;border-radius:0 999px 999px 0}
+#fru-support-x:hover{color:#fff;background:rgba(0,0,0,.14)}
 @keyframes fru-steam{0%,100%{opacity:.6;transform:translateY(1px)}50%{opacity:1;transform:translateY(-1px)}}
-@media (max-width:520px){#fru-support{padding:10px 14px 10px 12px;font-size:15px}#fru-support svg{width:24px;height:24px}}
-@media (prefers-reduced-motion:reduce){#fru-support,#fru-support .steam{transition:none;animation:none!important}}
-@media print{#fru-support{display:none}}`;
+@media (max-width:520px){#fru-support-wrap{right:10px;bottom:calc(10px + var(--fru-support-lift,0px) + env(safe-area-inset-bottom))}#fru-support{padding:7px 10px 7px 11px;font-size:12.5px;gap:5px}#fru-support svg{width:17px;height:17px}#fru-support-x{padding:7px 9px 7px 7px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){#fru-support-wrap,#fru-support .steam{transition:none;animation:none!important}}
+@media print{#fru-support-wrap{display:none}}`;
 
   const add = () => {
     if (document.getElementById("fru-support")) return;
     const st = document.createElement("style");
     st.textContent = css;
     document.head.appendChild(st);
+    const wrap = document.createElement("div");
+    wrap.id = "fru-support-wrap";
     const a = document.createElement("a");
     a.id = "fru-support";
     a.href = "https://glyph.fru.dev/support" + (host === "glyph.fru.dev" ? "" : "?from=" + encodeURIComponent(host));
@@ -42,23 +49,37 @@
       + '<path d="M3.5 8.5h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z" fill="currentColor"/>'
       + '<path d="M16.5 10h1.5a2.5 2.5 0 0 1 0 5h-1.6"/></svg>Buy me a coffee';
     a.addEventListener("click", () => { try { window.gtag && gtag("event", "support_click", { from: "coffee_button", site: host, link_url: a.href }); } catch {} });
-    document.body.appendChild(a);
+    const x = document.createElement("button");
+    x.id = "fru-support-x";
+    x.type = "button";
+    x.setAttribute("aria-label", "Hide support button for this session");
+    x.title = "Hide for this session";
+    x.textContent = "\u00d7";
+    x.addEventListener("click", () => {
+      wrap.remove();
+      try { sessionStorage.setItem("fru:support-dismissed", "1"); } catch {}
+    });
+    wrap.append(a, x);
+    document.body.appendChild(wrap);
 
-    // Sit above a pinned footer bar (the context sources pin one to the viewport bottom), never on top of it.
+    // Sit cleanly above a pinned footer bar and hide automatically when a mobile menu sheet is open.
     const lift = () => {
+      const sheetOpen = !!document.querySelector(".ib-sheet[open], .ib-sheet.open, dialog[open], [data-menu-open='true']");
+      wrap.style.display = sheetOpen ? "none" : "inline-flex";
       let h = 0;
-      for (const x of [innerWidth / 2, innerWidth - 40]) for (let el of document.elementsFromPoint(x, innerHeight - 2)) {
-        for (; el && el !== document.body && el !== a; el = el.parentElement) {
+      for (const px of [innerWidth / 2, innerWidth - 40]) for (let el of document.elementsFromPoint(px, innerHeight - 2)) {
+        for (; el && el !== document.body && el !== wrap; el = el.parentElement) {
           if (getComputedStyle(el).position !== "fixed" && getComputedStyle(el).position !== "sticky") continue;
           const r = el.getBoundingClientRect();
           if (r.height <= 140 && Math.abs(r.bottom - innerHeight) <= 2 && r.width >= innerWidth * 0.6) h = Math.max(h, r.height);
         }
       }
-      a.style.setProperty("--fru-support-lift", h + "px");
+      wrap.style.setProperty("--fru-support-lift", h + "px");
     };
     lift();
     [500, 1500, 4000].forEach((ms) => setTimeout(lift, ms));
     addEventListener("resize", lift);
+    new MutationObserver(lift).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class", "open", "aria-expanded"] });
   };
   document.body ? add() : addEventListener("DOMContentLoaded", add);
 })();

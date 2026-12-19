@@ -7,6 +7,7 @@ body.at-night main{position:relative;isolation:isolate;color:var(--ink);
 main>.night{left:50%;right:auto;width:100vw;transform:translateX(-50%)}
 .night canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 body.at-night main h1,body.at-night main .brand b{color:#F5F5F7}
+body.at-night main .brand .lab{color:#4ADE80}
 body.at-night main h1 em{color:#7EE27E}
 body.at-night main .caret{background:#7EE27E}
 body.at-night main .alt{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);backdrop-filter:blur(8px)}

@@ -126,10 +126,12 @@ function cachedJson(url, reduce) {
 }
 const shieldsNumber = (d) => { const n = parseInt(d.value, 10); if (!(n >= 0)) throw new Error("no number"); return n; };
 
-// Star counts: shields.io first (it caches GitHub, so no visitor meets GitHub's 60 an hour),
-// GitHub's API if that fails, never below the number baked into the page. Several repos add up.
-const starsOf = (repo) => cachedJson(`https://img.shields.io/github/stars/${repo}.json`, shieldsNumber)
-  .catch(() => cachedJson(`https://api.github.com/repos/${repo}`, (d) => d.stargazers_count || 0)).catch(() => 0);
+// Star counts: shields.io first (cached, avoids GitHub's 60/hr unauthenticated limit).
+// Only query public repos so browsers never log 404 console errors for private repos.
+const PUBLIC_REPOS = new Set(["fru-dev3/glyph", "fru-dev3/glyph-studio", "fru-dev3/glyph-engine", "fru-dev3/glyph-native"]);
+const starsOf = (repo) => PUBLIC_REPOS.has(repo.trim())
+  ? cachedJson(`https://img.shields.io/github/stars/${repo.trim()}.json`, shieldsNumber).catch(() => 0)
+  : Promise.resolve(0);
 $$("[data-stars]").forEach((el) => {
   const floor = +el.dataset.floor || 0, out = $(".n", el) || el;
   const show = (n) => { n = Math.max(n, floor); if (n > 0) { out.textContent = n.toLocaleString("en-US"); el.hidden = false; } };
@@ -137,66 +139,48 @@ $$("[data-stars]").forEach((el) => {
   Promise.all(el.dataset.stars.split(",").map(starsOf)).then((ns) => show(ns.reduce((a, b) => a + b, 0)));
 });
 
-// Download counts: what people downloaded, read from GitHub. The sum of download_count over every
-// asset of every release whose name matches data-match: the installers only (.dmg, .exe, .msi;
-// on the home also the engine's command-line binaries, prevail-v* and aireadyu-v* .tar.gz).
-// The family total (several repos, data-match ".") counts every asset, updates included (owner's call,
-// 2026-11-12); a single app's own count may still pass a narrower data-match.
-// The auto-updater's own fetches (latest.json, .app.tar.gz, .sig) are not people downloading the
-// app, so they are left out. Never below the number baked into the page (data-floor), which is a
-// real count taken from the same API at the last edit, so it can only undercount (it keeps the
-// number on screen when GitHub rate-limits a visitor); never anything invented.
-// Every page of releases: glyph-studio has more than 100 of them, and reading only the first page
-// undercounted it (388 where the true installer total was 511, 2026-10-25). data-downloads may
-// name several repos (the home's family total): their counts add up.
-const releasePage = (repo, n) => cachedJson(`https://api.github.com/repos/${repo}/releases?per_page=100&page=${n}`,
-  (rels) => ({ full: rels.length === 100, assets: rels.flatMap((r) => (r.assets || []).map((a) => [a.name, a.download_count || 0])) }));
-const allAssets = (repo, n = 1) => releasePage(repo, n).then((pg) => (pg.full ? allAssets(repo, n + 1).then((more) => pg.assets.concat(more)) : pg.assets));
-// The family total also carries the downloads from before GitHub's counts were tracked (the owner's
-// figure, 2026-11-30: about 10,000 people downloaded Glyph before the counting started). A repo that
-// went private answers 404 to a visitor; it counts as nothing rather than stopping the whole total.
-const UNTRACKED = 10000;
+// Download counts: baked daily from GitHub Releases by scripts/bake-downloads.py (data-floor + data-offset)
+// using an authenticated token, so visitors see verified GitHub release counts with zero client-side
+// 404/403 API errors and zero synthetic offsets.
 $$("[data-downloads]").forEach((el) => {
-  const floor = +el.dataset.floor || 0, out = $(".n", el), re = new RegExp(el.dataset.match || "\\.dmg$");
-  // data-offset (baked by scripts/bake-downloads.py): the downloads a visitor cannot read live, from
-  // private repos and from rolling-release assets GitHub reset to 0 when they were replaced.
-  const before = (el.dataset.match === "." ? UNTRACKED : 0) + (+el.dataset.offset || 0);
-  const show = (n) => { n = Math.max(n || 0, floor) + before; if (n > 0) { out.textContent = n.toLocaleString("en-US"); out.dataset.count = n; el.title = n.toLocaleString("en-US") + " " + (el.dataset.label || "downloads"); el.setAttribute("aria-label", el.title); el.hidden = false; } };
-  show(0);
-  Promise.all(el.dataset.downloads.split(",").map((repo) => allAssets(repo.trim()).catch(() => [])))
-    .then((lists) => show(lists.flat().filter(([name]) => re.test(name)).reduce((t, [, c]) => t + c, 0)))
-    .catch(() => {});
+  const floor = +el.dataset.floor || 0, out = $(".n", el);
+  const total = floor + (+el.dataset.offset || 0);
+  if (total > 0 && out) {
+    out.textContent = total.toLocaleString("en-US");
+    out.dataset.count = total;
+    el.title = total.toLocaleString("en-US") + " " + (el.dataset.label || "downloads");
+    el.setAttribute("aria-label", el.title);
+    el.hidden = false;
+  }
 });
 
-// The version beside an app's name: the latest release's number, shields.io first, GitHub's API
-// if that fails; the number baked into the page stays until an answer comes.
-// "owner/name@tag" names a rolling release (fru-dev3/glyph-studio@time, where every app's download
-// lives since its own repo went private): its number is in the release's name ("Glyph Time 0.1.23"),
-// because the repo's latest is another app's.
+// Versions and versioned DMG links: read via shields.io where un-tagged (avoiding GitHub API 403s);
+// rolling tags are baked into HTML by scripts/bake-downloads.py so no visitor hits rate limits.
 const tagged = (spec) => { const [repo, tag] = spec.split("@"); return { repo, tag }; };
-const taggedVersion = (repo, tag) => cachedJson(`https://api.github.com/repos/${repo}/releases/tags/${tag}`, (d) => d.name);
 $$("[data-version]").forEach((el) => {
   const { repo, tag } = tagged(el.dataset.version);
+  if (tag) return; // baked at deploy time from the release record
   const show = (t) => { const v = (t || "").match(/\d+(\.\d+)+/); if (v) el.textContent = "v" + v[0]; };
-  (tag ? taggedVersion(repo, tag) :
   cachedJson(`https://img.shields.io/github/v/release/${repo}.json`, (d) => { if (!/\d/.test(d.value || "")) throw new Error("no version"); return d.value; })
-    .catch(() => cachedJson(`https://api.github.com/repos/${repo}/releases/latest`, (d) => d.tag_name)))
     .then(show).catch(() => {});
 });
 
-// The version on the Install button (Fru, 2026-11-16: "I don't really know what I'm installing").
-// The latest release's number is shown beside the button, and the link is pointed at the disk image
-// that carries it, so the file in Downloads is Glyph-Native-0.6.5.dmg and not a nameless one. The
-// unversioned link stays until the answer comes, and whenever GitHub does not answer.
 $$("a[data-dmg]").forEach((el) => {
   const { repo, tag: rolling } = tagged(el.dataset.dmg), stem = el.getAttribute("href").split("/").pop().replace(/\.dmg$/, "");
-  const ask = rolling ? taggedVersion(repo, rolling) : cachedJson(`https://api.github.com/repos/${repo}/releases/latest`, (d) => d.tag_name);
-  ask.then((t) => {
-    const v = (t || "").match(/\d+(\.\d+)+/);
-    if (!v) return;
-    el.href = window.glyphDmg = `https://github.com/${repo}/releases/download/${rolling || t}/${stem}-${v[0]}.dmg`;
-    $$(".dlv").forEach((n) => { n.textContent = v[0]; n.hidden = false; });
-  }).catch(() => {});
+  const baked = el.dataset.ver;
+  if (baked) {
+    el.href = window.glyphDmg = `https://github.com/${repo}/releases/download/${rolling || "v" + baked}/${stem}-${baked}.dmg`;
+    $$(".dlv").forEach((n) => { n.textContent = "v" + baked; n.hidden = false; });
+    return;
+  }
+  if (rolling) return;
+  cachedJson(`https://img.shields.io/github/v/release/${repo}.json`, (d) => { if (!/\d/.test(d.value || "")) throw new Error("no version"); return d.value; })
+    .then((t) => {
+      const v = (t || "").match(/\d+(\.\d+)+/);
+      if (!v) return;
+      el.href = window.glyphDmg = `https://github.com/${repo}/releases/download/${t}/${stem}-${v[0]}.dmg`;
+      $$(".dlv").forEach((n) => { n.textContent = "v" + v[0]; n.hidden = false; });
+    }).catch(() => {});
 });
 
 // The ribbon (scripts/ribbon.py): the address names the panel (#how, #compare, #open, #faq, #apps);
