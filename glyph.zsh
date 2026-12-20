@@ -1493,6 +1493,7 @@ glyph-fleet() {
       return ;;
   esac
   if [[ ${1:-} == init ]]; then _glyph_fleet_init; return; fi
+  [[ ${1:-} == -- ]] && shift
   local preset=${1:-default}; shift 2>/dev/null
   local -a slots
   if [[ $preset == *:* || ${+GLYPH_YOLO_FLAG[${preset%%:*}]} == 1 ]]; then
