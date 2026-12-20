@@ -139,19 +139,34 @@ $$("[data-stars]").forEach((el) => {
   Promise.all(el.dataset.stars.split(",").map(starsOf)).then((ns) => show(ns.reduce((a, b) => a + b, 0)));
 });
 
-// Download counts: baked daily from GitHub Releases by scripts/bake-downloads.py (data-floor + data-offset)
-// using an authenticated token, so visitors see verified GitHub release counts with zero client-side
-// 404/403 API errors and zero synthetic offsets.
+// Download counts: what people downloaded, read from GitHub (public repos only, so private repos
+// never log browser 404s; private-repo and replaced-asset totals are baked into data-offset by
+// scripts/bake-downloads.py). The family total also carries the downloads from before GitHub's
+// counts were tracked (the owner's figure, 2026-11-30: about 10,000 people downloaded Glyph before
+// the counting started).
+const releasePage = (repo, n) => cachedJson(`https://api.github.com/repos/${repo}/releases?per_page=100&page=${n}`,
+  (rels) => ({ full: rels.length === 100, assets: rels.flatMap((r) => (r.assets || []).map((a) => [a.name, a.download_count || 0])) }));
+const allAssets = (repo, n = 1) => releasePage(repo, n).then((pg) => (pg.full ? allAssets(repo, n + 1).then((more) => pg.assets.concat(more)) : pg.assets));
+const UNTRACKED = 10000;
 $$("[data-downloads]").forEach((el) => {
-  const floor = +el.dataset.floor || 0, out = $(".n", el);
-  const total = floor + (+el.dataset.offset || 0);
-  if (total > 0 && out) {
-    out.textContent = total.toLocaleString("en-US");
-    out.dataset.count = total;
-    el.title = total.toLocaleString("en-US") + " " + (el.dataset.label || "downloads");
-    el.setAttribute("aria-label", el.title);
-    el.hidden = false;
-  }
+  const floor = +el.dataset.floor || 0, out = $(".n", el), re = new RegExp(el.dataset.match || "\\.dmg$");
+  const before = (el.dataset.match === "." ? UNTRACKED : 0) + (+el.dataset.offset || 0);
+  const show = (n) => {
+    n = Math.max(n || 0, floor) + before;
+    if (n > 0 && out) {
+      out.textContent = n.toLocaleString("en-US");
+      out.dataset.count = n;
+      el.title = n.toLocaleString("en-US") + " " + (el.dataset.label || "downloads");
+      el.setAttribute("aria-label", el.title);
+      el.hidden = false;
+    }
+  };
+  show(0);
+  const publicRepos = el.dataset.downloads.split(",").map((r) => r.trim()).filter((r) => PUBLIC_REPOS.has(r));
+  if (!publicRepos.length) return;
+  Promise.all(publicRepos.map((repo) => allAssets(repo).catch(() => [])))
+    .then((lists) => show(lists.flat().filter(([name]) => re.test(name)).reduce((t, [, c]) => t + c, 0)))
+    .catch(() => {});
 });
 
 // Versions and versioned DMG links: read via shields.io where un-tagged (avoiding GitHub API 403s);
