@@ -1097,7 +1097,8 @@ glyph() {
       # only proves the file parses, it is not a signature. Point
       # GLYPH_UPDATE_URL somewhere you trust, or update by hand.
       local url=${GLYPH_UPDATE_URL:-https://raw.githubusercontent.com/fru-dev3/glyph/main/glyph.zsh}
-      local tmp=${TMPDIR:-/tmp}/glyph.update.$$
+      local tmp
+      tmp=$(command mktemp "${TMPDIR:-/tmp}/glyph.update.XXXXXX") || return 1
       print -r -- "fetching $url"
       if ! command curl -fsSL "$url" -o "$tmp"; then
         print -ru2 -- "glyph: download failed"; command rm -f "$tmp"; return 1
@@ -1275,15 +1276,19 @@ _glyph_resolve_host() {                   # short name -> something ssh can dial
 _glyph_slot_command() {
   local agent=$1 machine=$2 preset=$3 target remote_script remote_cmd
   if [[ $machine == local ]]; then
-    print -r -- "${agent} ${(q)preset}"
+    print -r -- "${(q)agent} ${(q)preset}"
     return 0
   fi
   target=$(_glyph_resolve_host "$machine")
+  if [[ -z $target || $target == -* ]]; then
+    print -ru2 -- "glyph: refusing invalid ssh target: $target"
+    return 1
+  fi
   # An interactive remote zsh loads the remote Glyph wrapper, which adds that
   # agent's own flags. Fall back to a login shell instead of closing the pane.
   remote_script="cd ${(q)PWD} 2>/dev/null; ${(q)agent} ${(q)preset} || exec \$SHELL -l"
   remote_cmd="zsh -ic ${(q)remote_script}"
-  print -r -- "ssh -t ${(q)target} ${(q)remote_cmd}"
+  print -r -- "ssh -t -- ${(q)target} ${(q)remote_cmd}"
 }
 
 # --- fleet: several marked agents at once ------------------------------------

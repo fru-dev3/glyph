@@ -137,7 +137,8 @@ out=$(GLYPH_DRYRUN=1 glyph fleet ci)
 glyph fleet ci
 [[ $(< "$GLYPH_TEST_TMUX") == *'agy ci C-m'* ]] || { print -ru2 -- 'FAIL: fleet must send label, not full mark'; exit 1; }
 glyph fleet remote
-[[ $(< "$GLYPH_TEST_TMUX") == *'ssh -t studio'* ]] || { print -ru2 -- 'FAIL: remote fleet command'; exit 1; }
+[[ $(< "$GLYPH_TEST_TMUX") == *'ssh -t -- studio'* ]] || { print -ru2 -- 'FAIL: remote fleet command'; exit 1; }
+_glyph_slot_command agy '-oProxyCommand=id' remote 2>/dev/null && { print -ru2 -- 'FAIL: ssh flag injection must be rejected'; exit 1; }
 [[ ! -e "$GLYPH_STATE/sessions.tsv" ]] || { print -ru2 -- 'FAIL: disabled log wrote state'; exit 1; }
 unset GLYPH_FLEET_BACKEND
 export HERDR_ENV=1

@@ -27,7 +27,13 @@ if ! command -v zsh >/dev/null 2>&1; then
 fi
 
 render() {
-  zsh -c ". '$GLYPH' >/dev/null 2>&1; glyph usage ${GLYPH_HERDR_ARGS:-}" 2>&1
+  if [ -n "${GLYPH_HERDR_ARGS:-}" ]; then
+    # Split optional display flags safely without shell-evaluating GLYPH or args.
+    # shellcheck disable=SC2086
+    zsh -c '. "$1" >/dev/null 2>&1; shift; glyph usage "$@"' _ "$GLYPH" $GLYPH_HERDR_ARGS 2>&1
+  else
+    zsh -c '. "$1" >/dev/null 2>&1; glyph usage' _ "$GLYPH" 2>&1
+  fi
 }
 
 if [ "$ONCE" = 1 ]; then
