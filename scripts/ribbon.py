@@ -79,8 +79,7 @@ def icon_url(k):
 
 
 # The job each app does, in the words of the rivals it stands beside (the Compare panel's Glyph column).
-ROLE = {"jot": "Dictation, meetings", "time": "Time tracking", "cast": "Screen videos", "wealth": "Net worth",
-        "well": "Health log", "omega": "Goals", "crm": "Contacts", "life": "Bills, renewals"}
+ROLE = {"jot": "Dictation, meetings", "time": "Time tracking", "cast": "Screen videos"}
 
 def app(k):
     """Our side from compare.json, their side from rivals/<k>.json when it is not inline."""
@@ -198,8 +197,12 @@ def ghj(path):
     return json.loads(out.replace("]\n[", ",").replace("][", ","))
 
 
+# Apps retired on 2026-12-23: their builds stay on GitHub, but the site no longer lists them.
+RETIRED = {"well", "wealth", "life", "crm", "omega", "connect"}
+
+
 def releases(repo):
-    return [(r["tag_name"], r["name"] or r["tag_name"], r["published_at"], r["html_url"]) for r in ghj(f"repos/{repo}/releases?per_page=100")]
+    return [(r["tag_name"], r["name"] or r["tag_name"], r["published_at"], r["html_url"]) for r in ghj(f"repos/{repo}/releases?per_page=100") if r["tag_name"] not in RETIRED]
 
 
 def family():
@@ -349,7 +352,7 @@ def home_panels():
     icon = lambda p, n, sub=None: (f'<a class="ai" href="/{p}" style="--i:{n}" title="{e(data[p]["tag"])}"><img src="{icon_url(p)}" width="112" height="112" alt="">'
                                    f'<b>{e(APPS[p]["short"] if "short" in APPS[p] else APPS[p]["name"])}</b>{f"<span>{e(sub)}</span>" if sub else ""}</a>')
     layers = [f'<div class="grid core4">{"".join(icon(keys[0], n, sub) for n, (title, sub, keys) in enumerate(core))}</div>'
-              f'<div class="grid tools9">{"".join(icon(p, n + 4) for n, p in enumerate(tools[2]))}</div>']
+              f'<div class="grid tools9 tools3">{"".join(icon(p, n + 4) for n, p in enumerate(tools[2]))}</div>']
     # The calculator: the cheapest paid plan of each rival with a monthly price, ticked by default for one per app.
     rows_ = []
     for p in h["calc"]:

@@ -55,8 +55,8 @@
           "value": "omega.fru.dev"
         }
       ],
-      "destination": "https://glyph.fru.dev/omega",
-      "permanent": true
+      "destination": "https://glyph.fru.dev/",
+      "statusCode": 307
     },
     {
       "source": "/studio",
@@ -142,6 +142,96 @@
       "source": "/code/:path+",
       "destination": "/rig/:path+",
       "statusCode": 301
+    },
+    {
+      "source": "/well",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/well/",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/well/:path+",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/wealth",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/wealth/",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/wealth/:path+",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/life",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/life/",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/life/:path+",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/crm",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/crm/",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/crm/:path+",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/omega",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/omega/",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/omega/:path+",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/connect",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/connect/",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/connect/:path+",
+      "destination": "/",
+      "statusCode": 307
     }
   ]
 }
