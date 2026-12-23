@@ -60,13 +60,13 @@
     },
     {
       "source": "/studio",
-      "destination": "/bot",
-      "statusCode": 301
+      "destination": "/",
+      "statusCode": 307
     },
     {
       "source": "/studio/",
-      "destination": "/bot",
-      "statusCode": 301
+      "destination": "/",
+      "statusCode": 307
     },
     {
       "source": "/knowledge",
@@ -230,6 +230,21 @@
     },
     {
       "source": "/connect/:path+",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/bot",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/bot/",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/bot/:path+",
       "destination": "/",
       "statusCode": 307
     }

@@ -1,0 +1,12 @@
+[
+  {
+    "icon": "studio",
+    "path": "bot",
+    "name": "Glyph Bot",
+    "short": "Bot",
+    "formerly": "Glyph Studio and Prevail",
+    "layer": 1,
+    "promise": "One harness that builds, runs and watches your agents, with your whole vault behind them.",
+    "status": "download"
+  }
+]

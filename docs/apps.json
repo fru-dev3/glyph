@@ -1,21 +1,11 @@
 [
   {
-    "icon": "studio",
-    "path": "bot",
-    "name": "Glyph Bot",
-    "short": "Bot",
-    "formerly": "Glyph Studio and Prevail",
-    "layer": 1,
-    "promise": "One harness that builds, runs and watches your agents, with your whole vault behind them.",
-    "status": "download"
-  },
-  {
     "icon": "jot",
     "path": "jot",
     "name": "Glyph Jot",
     "short": "Jot",
     "formerly": "Glyph Dictate",
-    "layer": 2,
+    "layer": 1,
     "promise": "Dictation that types anywhere on your Mac and iPhone, meetings recorded and transcribed, every word kept in a vault you own. Unlimited, and free.",
     "status": "download",
     "includes": "Glyph Record (formerly Memosa), merged 2026-10-25: /record redirects here"
@@ -43,7 +33,7 @@
     "name": "Glyph Ibis",
     "short": "Ibis",
     "formerly": "Glyph Knowledge",
-    "layer": 3,
+    "layer": 2,
     "promise": "Fifty live sources of outside knowledge, refreshed daily into your vault, so your agents know today instead of their training cutoff.",
     "status": "web",
     "url": "https://ibis.fru.dev"
@@ -54,7 +44,7 @@
     "name": "Glyph Rig",
     "short": "Rig",
     "formerly": "Glyph Code",
-    "layer": 4,
+    "layer": 3,
     "promise": "A harness over your harnesses. Names, connects and runs agents across every Mac you own.",
     "status": "cli",
     "repo": "fru-dev3/glyph"

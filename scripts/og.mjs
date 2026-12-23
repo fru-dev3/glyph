@@ -1,5 +1,5 @@
 // The share image (docs/og-image.png, 1200x630): the family mark, the tagline, "Context compounds."
-// and the four layers (apps.json "layer") with the two tools beside them, from docs/apps.json, drawn from assets/family/. Re-run whenever the icons change.
+// and the three layers (apps.json "layer") with the two tools beside them, from docs/apps.json, drawn from assets/family/. Re-run whenever the icons change.
 // Needs playwright-core and Google Chrome; point PLAYWRIGHT_CORE at a playwright-core folder
 // if node can't resolve it. Run: node scripts/og.mjs
 import { readFileSync } from "node:fs";

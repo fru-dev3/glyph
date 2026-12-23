@@ -11,3 +11,10 @@ To bring one back: move its folder to `docs/<app>`, its demo to `docs/live/` and
 compare.json); restore its icon in `scripts/sync-icons.sh`; remove its redirects from `vercel.json`;
 add its slide and tab to `docs/index.html` (see this commit's diff); then run
 `python3 scripts/ribbon.py <app> home` and `scripts/ship.sh`.
+
+## Glyph Bot, retired the same day
+
+Glyph Bot's page is in `bot/`, its live window in `live/bot.js`, its rivals in `rivals/bot.json`, and its
+entries in `bot-apps.json` and `bot-compare.json`. Its repo, glyph-studio, stays open: every Glyph app is
+downloaded from its releases. To bring the page back, undo this commit's changes to `docs/`, `scripts/` and
+`vercel.json`.

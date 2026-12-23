@@ -348,10 +348,10 @@ def home_panels():
     h = data["home"]
     k = "home"
     # Fru, 2026-11-22: "uneven and full of text wall". The family as a home screen: even icons, a name, nothing else.
-    core, tools = h["layers"][:4], h["layers"][4]
+    core, tools = h["layers"][:-1], h["layers"][-1]
     icon = lambda p, n, sub=None: (f'<a class="ai" href="/{p}" style="--i:{n}" title="{e(data[p]["tag"])}"><img src="{icon_url(p)}" width="112" height="112" alt="">'
                                    f'<b>{e(APPS[p]["short"] if "short" in APPS[p] else APPS[p]["name"])}</b>{f"<span>{e(sub)}</span>" if sub else ""}</a>')
-    layers = [f'<div class="grid core4">{"".join(icon(keys[0], n, sub) for n, (title, sub, keys) in enumerate(core))}</div>'
+    layers = [f'<div class="grid core4 core3">{"".join(icon(keys[0], n, sub) for n, (title, sub, keys) in enumerate(core))}</div>'
               f'<div class="grid tools9 tools3">{"".join(icon(p, n + 4) for n, p in enumerate(tools[2]))}</div>']
     # The calculator: the cheapest paid plan of each rival with a monthly price, ticked by default for one per app.
     rows_ = []

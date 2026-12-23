@@ -40,7 +40,7 @@ vdeploy() {
 echo "deploying"
 vdeploy --prebuilt --prod
 
-for p in / /bot /jot /rig /ibis /arena /cast /time /docs /docs.html /wispr-flow-alternative /superwhisper-alternative /granola-alternative /otter-alternative /fireflies-alternative; do
+for p in / /jot /rig /ibis /arena /cast /time /docs /docs.html /wispr-flow-alternative /superwhisper-alternative /granola-alternative /otter-alternative /fireflies-alternative; do
   # a fresh deploy can answer 404 for a new path for a few seconds
   for _ in 1 2 3 4 5 6; do
     CODE=$(curl -sL -o /dev/null -w '%{http_code}' "https://glyph.fru.dev$p")
@@ -73,6 +73,18 @@ for p in /code /code/; do
   done
   if [ "$TO" != "https://glyph.fru.dev/rig" ]; then
     echo "glyph.fru.dev$p redirects to '$TO', expected /rig"
+    exit 1
+  fi
+done
+# Retired on 2026-12-23: every old address goes home.
+for p in /bot /studio /well /wealth /life /crm /omega /connect; do
+  for _ in 1 2 3 4 5 6; do
+    TO=$(curl -s -o /dev/null -w '%{redirect_url}' "https://glyph.fru.dev$p")
+    [ "$TO" = "https://glyph.fru.dev/" ] && break
+    sleep 5
+  done
+  if [ "$TO" != "https://glyph.fru.dev/" ]; then
+    echo "glyph.fru.dev$p redirects to '$TO', expected the home page"
     exit 1
   fi
 done

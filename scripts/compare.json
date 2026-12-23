@@ -1488,97 +1488,6 @@
    }
   ]
  },
- "bot": {
-  "name": "Glyph Bot",
-  "short": "Bot",
-  "repo": "fru-dev3/glyph-studio",
-  "as_of": "2026-11-22",
-  "tag": "Chat with your agents, with your vault behind them.",
-  "how_lede": "Ask. It reads what fits, answers, and cites what it read.",
-  "how": [
-   {
-    "title": "Ask your agents",
-    "text": "Talk to your chief of staff, or to one agent per area of your life.",
-    "img": "/bot/01-home.webp",
-    "w": 1600,
-    "h": 982,
-    "alt": "Ben, the chief of staff, with the day from every agent"
-   },
-   {
-    "title": "It reads before it answers",
-    "text": "The sources that fit your question are read first, and the reply cites them.",
-    "img": "/bot/chat-sources.webp",
-    "w": 1600,
-    "h": 982,
-    "alt": "A reply in Glyph Bot with its numbered sources",
-    "more": [
-     {
-      "img": "/bot/sources.webp",
-      "w": 1600,
-      "h": 981,
-      "alt": "Sources: what your agents read"
-     }
-    ]
-   },
-   {
-    "title": "Nothing saved until you say so",
-    "text": "When an agent wants to remember something, it asks. Save or Skip.",
-    "img": "/bot/chat-saved.webp",
-    "w": 1600,
-    "h": 982,
-    "alt": "A saved note with Undo",
-    "more": [
-     {
-      "img": "/bot/11-decisions.webp",
-      "w": 1600,
-      "h": 981,
-      "alt": "Decisions waiting on you"
-     }
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "Is Glyph Bot free?",
-    "Yes, free and open source under the MIT license."
-   ],
-   [
-    "Which AI does it use?",
-    "The AI tools you already use, such as Claude Code, Codex, Gemini, or local models. Their own terms and prices apply."
-   ],
-   [
-    "Where are my chats kept?",
-    "As plain files in your own vault. fru.dev runs no server for Glyph Bot."
-   ],
-   [
-    "Can I control what agents read?",
-    "Yes. Each source, from your vault to each Glyph app's files, has its own switch."
-   ],
-   [
-    "What do I need?",
-    "An Apple silicon Mac on macOS 26 or later."
-   ],
-   [
-    "What was it called before?",
-    "Glyph Studio, and before that Prevail."
-   ]
-  ],
-  "pick": {
-   "default": "You want your agents to work from your own files, cite them, and keep your chats in a vault you own."
-  },
-  "ours": {
-   "price": "Free app; you bring the AI tools you already pay for",
-   "platforms": "Mac (Apple silicon, macOS 26 or later)",
-   "account": "None",
-   "models": "The AI tools you already use: Claude Code, Codex, Gemini or local models",
-   "sources": "Yes: every reply cites the files it read",
-   "storage": "Plain files in your own vault",
-   "source": "Open, MIT license on GitHub",
-   "training": "Glyph has no server to train on; your AI tool's own terms apply"
-  },
-  "duel_big": "Free app",
-  "no_strike": true
- },
  "rig": {
   "name": "Glyph Rig",
   "short": "Rig",
@@ -1801,15 +1710,8 @@
  },
  "home": {
   "as_of": "2026-11-22",
-  "apps_lede": "Four layers your agents need, and the tools around them. Every app installs on its own and keeps its data in files you own.",
+  "apps_lede": "Three layers your agents need, and the tools around them. Every app installs on its own and keeps its data in files you own.",
   "layers": [
-   [
-    "Glyph Bot",
-    "The environment",
-    [
-     "bot"
-    ]
-   ],
    [
     "Glyph Jot",
     "What you know",
@@ -1858,7 +1760,7 @@
   "faq": [
    [
     "What is Glyph?",
-    "A family of apps for your agentic life, made by fru.dev: Glyph Bot, Jot, Ibis and Rig, and the tools around them."
+    "A family of apps for your agentic life, made by fru.dev: Glyph Jot, Ibis and Rig, and the tools around them."
    ],
    [
     "Is it free?",
@@ -1870,7 +1772,7 @@
    ],
    [
     "Is it open source?",
-    "Glyph Bot, its engine and Glyph Rig are open source on GitHub. Every other app is free, and its code is private for now."
+    "Glyph Native and Glyph Rig are open source on GitHub. Every other app is free, and its code is private for now."
    ],
    [
     "How do I install the apps?",
